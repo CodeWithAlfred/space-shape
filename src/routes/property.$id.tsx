@@ -74,7 +74,7 @@ function PropertyPage() {
               <span className="capitalize">{p.type}</span>
             </div>
             <div className="mt-3 flex flex-wrap gap-1.5">
-              {p.tags.map((t) => (
+              {p.tags.map((t: string) => (
                 <span key={t} className="text-xs px-2.5 py-1 rounded-full border border-border bg-surface/60">{t}</span>
               ))}
             </div>
