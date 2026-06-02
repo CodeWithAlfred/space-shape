@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Sparkles, TrendingUp } from "lucide-react";
 import { TopNav } from "@/components/TopNav";
 import { PropertyCard } from "@/components/PropertyCard";
-import { SidebarWidgets } from "@/components/SidebarWidgets";
+import { FloatingTools } from "@/components/FloatingTools";
 import { properties } from "@/lib/properties";
 import heroImg from "@/assets/hero-tower.jpg";
 
