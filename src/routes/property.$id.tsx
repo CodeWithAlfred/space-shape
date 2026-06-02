@@ -42,7 +42,7 @@ function PropertyPage() {
   return (
     <div className="min-h-screen">
       <TopNav />
-      <main className="mx-auto max-w-[1500px] px-6 py-6">
+      <main className="px-6 py-6">
         <Link to="/fyp" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground mb-4">
           <ArrowLeft className="size-4" /> Back to feed
         </Link>

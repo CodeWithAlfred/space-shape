@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Sparkles, TrendingUp } from "lucide-react";
 import { TopNav } from "@/components/TopNav";
 import { PropertyCard } from "@/components/PropertyCard";
-import { SidebarWidgets } from "@/components/SidebarWidgets";
+import { FloatingTools } from "@/components/FloatingTools";
 import { properties } from "@/lib/properties";
 import heroImg from "@/assets/hero-tower.jpg";
 
@@ -41,7 +41,7 @@ function Dashboard() {
     <div className="min-h-screen">
       <TopNav />
 
-      <main className="mx-auto max-w-[1500px] px-6 py-8">
+      <main className="px-6 py-8">
         {/* Hero */}
         <section className="relative overflow-hidden rounded-3xl border border-border/60 mb-8">
           <img src={heroImg} alt="" className="absolute inset-0 size-full object-cover opacity-40" width={1600} height={1024} />
@@ -76,29 +76,28 @@ function Dashboard() {
           <Stat label="Agents in network" value="12" delta="+2" />
         </section>
 
-        <div className="flex gap-6">
-          <SidebarWidgets />
-
-          <section className="flex-1 min-w-0">
-            <div className="flex items-end justify-between mb-4">
-              <div>
-                <h2 className="text-2xl font-display font-semibold">Curated for you</h2>
-                <p className="text-sm text-muted-foreground">Recommendations refined by SpaCy from your preferences.</p>
-              </div>
-              <Link to="/fyp" className="text-sm text-muted-foreground hover:text-foreground flex items-center gap-1">
-                See all <ArrowUpRight className="size-3" />
-              </Link>
+        <section>
+          <div className="flex items-end justify-between mb-4">
+            <div>
+              <h2 className="text-2xl font-display font-semibold">Curated for you</h2>
+              <p className="text-sm text-muted-foreground">Recommendations refined by SpaCy from your preferences.</p>
             </div>
+            <Link to="/fyp" className="text-sm text-muted-foreground hover:text-foreground flex items-center gap-1">
+              See all <ArrowUpRight className="size-3" />
+            </Link>
+          </div>
 
-            <div className="masonry">
-              {recs.map((p) => <PropertyCard key={p.id} p={p} />)}
-            </div>
-          </section>
-        </div>
+          <div className="masonry">
+            {recs.map((p) => <PropertyCard key={p.id} p={p} />)}
+          </div>
+        </section>
+
+        <FloatingTools />
+
       </main>
 
       <footer className="border-t border-border/60 mt-10">
-        <div className="mx-auto max-w-[1500px] px-6 py-8 text-sm text-muted-foreground flex flex-wrap items-center justify-between gap-4">
+        <div className="px-6 py-8 text-sm text-muted-foreground flex flex-wrap items-center justify-between gap-4">
           <span>© SpaCfy 2026 · Specify your space.</span>
           <span className="text-xs">Powered by SpaCy AI</span>
         </div>
