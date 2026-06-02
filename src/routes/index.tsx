@@ -41,7 +41,7 @@ function Dashboard() {
     <div className="min-h-screen">
       <TopNav />
 
-      <main className="mx-auto max-w-[1500px] px-6 py-8">
+      <main className="px-6 py-8">
         {/* Hero */}
         <section className="relative overflow-hidden rounded-3xl border border-border/60 mb-8">
           <img src={heroImg} alt="" className="absolute inset-0 size-full object-cover opacity-40" width={1600} height={1024} />
@@ -98,7 +98,7 @@ function Dashboard() {
       </main>
 
       <footer className="border-t border-border/60 mt-10">
-        <div className="mx-auto max-w-[1500px] px-6 py-8 text-sm text-muted-foreground flex flex-wrap items-center justify-between gap-4">
+        <div className="px-6 py-8 text-sm text-muted-foreground flex flex-wrap items-center justify-between gap-4">
           <span>© SpaCfy 2026 · Specify your space.</span>
           <span className="text-xs">Powered by SpaCy AI</span>
         </div>

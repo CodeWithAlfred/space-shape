@@ -15,7 +15,7 @@ export function TopNav() {
 
   return (
     <header className="sticky top-0 z-40 glass border-b border-border/60">
-      <div className="mx-auto max-w-[1500px] px-6 h-16 flex items-center gap-8">
+      <div className="px-6 h-16 flex items-center gap-8">
         <Link to="/" className="flex items-center gap-2 font-display font-semibold text-lg">
           <span className="size-7 rounded-lg bg-[image:var(--gradient-indigo)] grid place-items-center shadow-glow">
             <Sparkles className="size-4 text-primary-foreground" />

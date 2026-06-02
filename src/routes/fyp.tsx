@@ -24,7 +24,7 @@ function FYP() {
   return (
     <div className="min-h-screen">
       <TopNav />
-      <main className="mx-auto max-w-[1500px] px-6 py-8">
+      <main className="px-6 py-8">
         <div className="flex items-center gap-3 mb-2">
           <Sparkles className="size-4 text-primary" />
           <span className="text-xs uppercase tracking-widest text-muted-foreground">For You</span>

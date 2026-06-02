@@ -27,7 +27,7 @@ function SearchPage() {
   return (
     <div className="min-h-screen">
       <TopNav />
-      <main className="mx-auto max-w-[1500px] px-6 py-6">
+      <main className="px-6 py-6">
         {/* Sticky search */}
         <div className="sticky top-16 z-30 -mx-6 px-6 py-4 bg-background/80 backdrop-blur-xl border-b border-border/40">
           <div className="flex items-center gap-3">
