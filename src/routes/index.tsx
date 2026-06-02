@@ -76,25 +76,24 @@ function Dashboard() {
           <Stat label="Agents in network" value="12" delta="+2" />
         </section>
 
-        <div className="flex gap-6">
-          <SidebarWidgets />
-
-          <section className="flex-1 min-w-0">
-            <div className="flex items-end justify-between mb-4">
-              <div>
-                <h2 className="text-2xl font-display font-semibold">Curated for you</h2>
-                <p className="text-sm text-muted-foreground">Recommendations refined by SpaCy from your preferences.</p>
-              </div>
-              <Link to="/fyp" className="text-sm text-muted-foreground hover:text-foreground flex items-center gap-1">
-                See all <ArrowUpRight className="size-3" />
-              </Link>
+        <section>
+          <div className="flex items-end justify-between mb-4">
+            <div>
+              <h2 className="text-2xl font-display font-semibold">Curated for you</h2>
+              <p className="text-sm text-muted-foreground">Recommendations refined by SpaCy from your preferences.</p>
             </div>
+            <Link to="/fyp" className="text-sm text-muted-foreground hover:text-foreground flex items-center gap-1">
+              See all <ArrowUpRight className="size-3" />
+            </Link>
+          </div>
 
-            <div className="masonry">
-              {recs.map((p) => <PropertyCard key={p.id} p={p} />)}
-            </div>
-          </section>
-        </div>
+          <div className="masonry">
+            {recs.map((p) => <PropertyCard key={p.id} p={p} />)}
+          </div>
+        </section>
+
+        <FloatingTools />
+
       </main>
 
       <footer className="border-t border-border/60 mt-10">
