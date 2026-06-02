@@ -1,8 +1,12 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { TopNav } from "@/components/TopNav";
-import { getProperty, properties } from "@/lib/properties";
-import { ArrowLeft, MapPin, Sparkles, TrendingUp, MessageCircle, Phone, Star, Heart, Share2 } from "lucide-react";
+import { getProperty, properties, similarProperties, type Amenity } from "@/lib/properties";
+import {
+  ArrowLeft, MapPin, Sparkles, TrendingUp, MessageCircle, Phone, Mail, Star, Heart, Share2,
+  Shield, Footprints, Building2, Bed, Bath, Ruler, Tag, ShoppingBag, GraduationCap,
+  HeartPulse, Dumbbell, Bus, Trees, UtensilsCrossed, Landmark, BadgeCheck,
+} from "lucide-react";
 
 export const Route = createFileRoute("/property/$id")({
   head: ({ params }) => {
@@ -10,7 +14,7 @@ export const Route = createFileRoute("/property/$id")({
     return {
       meta: [
         { title: p ? `${p.title} · SpaCfy` : "Property · SpaCfy" },
-        { name: "description", content: p ? `${p.title} in ${p.location} — ${p.price}, ${p.size}. Yield ${p.yieldPct}%.` : "Property details" },
+        { name: "description", content: p ? `${p.subType} in ${p.location} — ${p.price}. Listed by ${p.agent.agency}.` : "Property details" },
         ...(p ? [{ property: "og:image", content: p.image }] : []),
       ],
     };
@@ -31,13 +35,27 @@ export const Route = createFileRoute("/property/$id")({
   component: PropertyPage,
 });
 
-const tabs = ["Overview", "Analytics", "Agent", "Reviews"] as const;
+const tabs = ["Overview", "Location & Safety", "Analytics", "Agent", "Reviews"] as const;
 type Tab = (typeof tabs)[number];
+
+const amenityIcon: Record<Amenity["category"], React.ComponentType<{ className?: string }>> = {
+  mall: ShoppingBag, school: GraduationCap, hospital: HeartPulse, gym: Dumbbell,
+  transit: Bus, park: Trees, restaurant: UtensilsCrossed, bank: Landmark,
+};
 
 function PropertyPage() {
   const p = Route.useLoaderData();
   const [tab, setTab] = useState<Tab>("Overview");
-  const more = properties.filter((x) => x.id !== p.id).slice(0, 4);
+  const suggestions = useMemo(() => similarProperties(p, 6), [p]);
+  const priceRange = useMemo(() => {
+    if (suggestions.length === 0) return null;
+    const lo = Math.min(...suggestions.map((s) => s.priceUSD));
+    const hi = Math.max(...suggestions.map((s) => s.priceUSD));
+    return `$${(lo / 1000).toFixed(0)}K – $${(hi / 1000).toFixed(0)}K`;
+  }, [suggestions]);
+
+  const listingBadge =
+    p.listingKind === "buy" ? "For Sale" : p.listingKind === "rent" ? "For Rent" : "For Lease";
 
   return (
     <div className="min-h-screen">
@@ -52,6 +70,10 @@ function PropertyPage() {
           <div className="relative aspect-[4/3] md:aspect-auto">
             <img src={p.image} alt={p.title} className="absolute inset-0 size-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-background/60 to-transparent" />
+            <div className="absolute top-4 left-4 flex gap-2">
+              <span className="px-3 py-1 rounded-full text-xs font-medium bg-primary text-primary-foreground shadow-glow">{listingBadge}</span>
+              <span className="px-3 py-1 rounded-full text-xs font-medium glass">{p.subType}</span>
+            </div>
           </div>
           <div className="grid grid-cols-2 grid-rows-2 gap-3 p-3 bg-surface/40">
             {properties.slice(0, 4).map((x) => (
@@ -64,24 +86,35 @@ function PropertyPage() {
 
         {/* Header row */}
         <section className="mt-6 flex flex-wrap items-start justify-between gap-4">
-          <div>
+          <div className="min-w-0">
+            <div className="flex items-center gap-2 text-xs text-muted-foreground mb-1">
+              <Building2 className="size-3.5" /> {p.subType} · <span className="capitalize">{p.type}</span>
+            </div>
             <h1 className="text-3xl md:text-4xl font-display font-semibold">{p.title}</h1>
-            <div className="mt-2 flex items-center gap-3 text-sm text-muted-foreground">
+            <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
               <span className="inline-flex items-center gap-1"><MapPin className="size-3.5" /> {p.location}</span>
               <span>·</span>
-              <span>{p.size}</span>
-              <span>·</span>
-              <span className="capitalize">{p.type}</span>
+              <span className="inline-flex items-center gap-1"><Ruler className="size-3.5" />{p.size}</span>
+              {p.beds != null && (<><span>·</span><span className="inline-flex items-center gap-1"><Bed className="size-3.5" />{p.beds} bd</span></>)}
+              {p.baths != null && (<><span>·</span><span className="inline-flex items-center gap-1"><Bath className="size-3.5" />{p.baths} ba</span></>)}
             </div>
             <div className="mt-3 flex flex-wrap gap-1.5">
               {p.tags.map((t: string) => (
-                <span key={t} className="text-xs px-2.5 py-1 rounded-full border border-border bg-surface/60">{t}</span>
+                <span key={t} className="text-xs px-2.5 py-1 rounded-full border border-border bg-surface/60 inline-flex items-center gap-1">
+                  <Tag className="size-3" /> {t}
+                </span>
               ))}
             </div>
           </div>
           <div className="flex flex-col items-end gap-2">
+            <div className="text-xs uppercase tracking-wide text-muted-foreground">
+              {p.listingKind === "buy" ? "Buying price" : p.listingKind === "rent" ? "Monthly rent" : "Lease (asset value)"}
+            </div>
             <div className="text-3xl font-display font-semibold text-gradient">{p.price}</div>
-            <div className="flex gap-2">
+            {p.monthlyRentUSD && p.listingKind !== "rent" && (
+              <div className="text-xs text-muted-foreground">Est. rent ${p.monthlyRentUSD.toLocaleString()}/mo</div>
+            )}
+            <div className="flex gap-2 mt-1">
               <button className="size-10 grid place-items-center rounded-full glass hover:bg-white/5"><Heart className="size-4" /></button>
               <button className="size-10 grid place-items-center rounded-full glass hover:bg-white/5"><Share2 className="size-4" /></button>
               <button className="h-10 px-4 rounded-full bg-[image:var(--gradient-indigo)] text-primary-foreground text-sm font-medium shadow-glow">Schedule tour</button>
@@ -89,28 +122,49 @@ function PropertyPage() {
           </div>
         </section>
 
-        {/* SpaCy assistant card */}
-        <section className="mt-6 rounded-2xl border border-primary/30 bg-primary/5 p-5 flex flex-wrap items-center gap-4">
+        {/* Listed-by strip */}
+        <section className="mt-5 rounded-2xl border border-border/60 bg-[image:var(--gradient-card)] p-4 flex flex-wrap items-center gap-4 shadow-card">
+          <div className="size-12 rounded-xl bg-[image:var(--gradient-indigo)] grid place-items-center font-display font-semibold text-primary-foreground">
+            {p.agent.initials}
+          </div>
+          <div className="flex-1 min-w-[220px]">
+            <div className="flex items-center gap-2">
+              <span className="font-medium">{p.agent.name}</span>
+              <span className="text-xs text-muted-foreground">· {p.agent.title}</span>
+            </div>
+            <div className="text-xs text-muted-foreground inline-flex items-center gap-1.5 mt-0.5">
+              <BadgeCheck className="size-3.5 text-primary" /> Listed by <span className="font-medium text-foreground">{p.agent.agency}</span>
+              <span className="px-1.5 py-0.5 rounded bg-primary/10 text-primary text-[10px] font-semibold">{p.agent.agencyTag}</span>
+            </div>
+          </div>
+          <div className="flex gap-2">
+            <button className="h-9 px-3 rounded-full glass text-sm inline-flex items-center gap-2"><MessageCircle className="size-4" /> Message</button>
+            <button className="h-9 px-3 rounded-full glass text-sm inline-flex items-center gap-2"><Phone className="size-4" /> Call</button>
+          </div>
+        </section>
+
+        {/* SpaCy assistant */}
+        <section className="mt-5 rounded-2xl border border-primary/30 bg-primary/5 p-5 flex flex-wrap items-center gap-4">
           <span className="size-10 grid place-items-center rounded-xl bg-[image:var(--gradient-indigo)] shadow-glow">
             <Sparkles className="size-5 text-primary-foreground" />
           </span>
           <div className="flex-1 min-w-[240px]">
             <div className="font-display font-semibold">Ask SpaCy about this property</div>
-            <div className="text-sm text-muted-foreground">"Explain this property's ROI given current Westlands trends."</div>
+            <div className="text-sm text-muted-foreground">"Is {p.location} safe for a family? How does this {p.subType.toLowerCase()} compare on price?"</div>
           </div>
-          <button className="inline-flex items-center gap-2 h-10 px-4 rounded-full glass hover:bg-white/5 text-sm">
+          <button className="inline-flex items-center gap-2 h-10 px-4 rounded-full glass text-sm">
             <MessageCircle className="size-4" /> Start chat
           </button>
         </section>
 
         {/* Tabs */}
         <section className="mt-6">
-          <div className="flex gap-1 border-b border-border/60">
+          <div className="flex gap-1 border-b border-border/60 overflow-x-auto">
             {tabs.map((t) => (
               <button
                 key={t}
                 onClick={() => setTab(t)}
-                className={`px-4 py-2.5 text-sm relative transition ${tab === t ? "text-foreground" : "text-muted-foreground hover:text-foreground"}`}
+                className={`px-4 py-2.5 text-sm whitespace-nowrap relative transition ${tab === t ? "text-foreground" : "text-muted-foreground hover:text-foreground"}`}
               >
                 {t}
                 {tab === t && <span className="absolute left-0 right-0 -bottom-px h-0.5 bg-[image:var(--gradient-indigo)]" />}
@@ -124,23 +178,86 @@ function PropertyPage() {
                 <div className="md:col-span-2 rounded-2xl bg-[image:var(--gradient-card)] border border-border/60 p-6 shadow-card">
                   <h3 className="font-display text-lg mb-2">About this space</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
-                    A distinguished {p.type} property nestled in {p.location}, offering {p.size} of thoughtfully designed space.
+                    A distinguished {p.subType.toLowerCase()} nestled in {p.location}, offering {p.size} of thoughtfully designed space.
                     Bright interiors, premium finishes and a setting curated for both lifestyle and long-term value. SpaCy estimates
                     a projected area appreciation of {p.forecast}% YoY based on transit, development pipeline and demand signals.
                   </p>
+                  <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
+                    <SpecCell label="Sub-type" value={p.subType} />
+                    <SpecCell label="Category" value={p.type} />
+                    <SpecCell label="Size" value={p.size} />
+                    <SpecCell label="Listing" value={listingBadge} />
+                    {p.beds != null && <SpecCell label="Bedrooms" value={String(p.beds)} />}
+                    {p.baths != null && <SpecCell label="Bathrooms" value={String(p.baths)} />}
+                    <SpecCell label="City" value={`${p.city}, ${p.country}`} />
+                    <SpecCell label="Yield" value={`${p.yieldPct}%`} />
+                  </div>
                 </div>
                 <div className="space-y-3">
+                  <div className="rounded-2xl bg-[image:var(--gradient-card)] border border-border/60 p-5 shadow-card">
+                    <div className="text-xs text-muted-foreground">{p.listingKind === "rent" ? "Monthly rent" : "Buying price"}</div>
+                    <div className="text-2xl font-display font-semibold text-gradient mt-1">{p.price}</div>
+                    {p.monthlyRentUSD && p.listingKind !== "rent" && (
+                      <div className="text-xs text-muted-foreground mt-1">Rent estimate ${p.monthlyRentUSD.toLocaleString()}/mo</div>
+                    )}
+                  </div>
                   {[
-                    { k: "Yield", v: `${p.yieldPct}%` },
                     { k: "Forecast", v: `+${p.forecast}% YoY` },
-                    { k: "Size", v: p.size },
-                    { k: "Type", v: p.type },
+                    { k: "Safety score", v: `${p.safetyScore}/100` },
+                    { k: "Walkability", v: `${p.walkScore}/100` },
                   ].map((r) => (
                     <div key={r.k} className="flex justify-between rounded-xl bg-surface/60 border border-border/60 px-4 py-3 text-sm">
                       <span className="text-muted-foreground">{r.k}</span>
                       <span className="font-medium">{r.v}</span>
                     </div>
                   ))}
+                </div>
+              </div>
+            )}
+
+            {tab === "Location & Safety" && (
+              <div className="grid md:grid-cols-3 gap-4">
+                <div className="rounded-2xl bg-[image:var(--gradient-card)] border border-border/60 p-6 shadow-card">
+                  <div className="flex items-center gap-2 mb-3">
+                    <Shield className="size-4 text-primary" />
+                    <h3 className="font-display text-lg">Safety profile</h3>
+                  </div>
+                  <ScoreBar label="Safety score" value={p.safetyScore} />
+                  <ScoreBar label="Walkability" value={p.walkScore} />
+                  <div className="mt-4 flex items-center justify-between text-sm border-t border-border/60 pt-4">
+                    <span className="text-muted-foreground">Crime index</span>
+                    <span className="font-medium">{p.crimeIndex}</span>
+                  </div>
+                  <div className="mt-2 flex items-center justify-between text-sm">
+                    <span className="text-muted-foreground inline-flex items-center gap-1"><Footprints className="size-3.5" /> Pedestrian-friendly</span>
+                    <span className="font-medium">{p.walkScore >= 80 ? "Yes" : "Moderate"}</span>
+                  </div>
+                </div>
+
+                <div className="md:col-span-2 rounded-2xl bg-[image:var(--gradient-card)] border border-border/60 p-6 shadow-card">
+                  <div className="flex items-center justify-between mb-4">
+                    <h3 className="font-display text-lg">Nearby amenities</h3>
+                    <span className="text-xs text-muted-foreground">{p.amenities.length} within 3 km</span>
+                  </div>
+                  <div className="grid sm:grid-cols-2 gap-2.5">
+                    {p.amenities.map((a) => {
+                      const Icon = amenityIcon[a.category];
+                      return (
+                        <div key={a.name} className="flex items-center justify-between rounded-xl bg-surface/60 border border-border/60 px-3.5 py-2.5">
+                          <div className="flex items-center gap-3 min-w-0">
+                            <span className="size-8 grid place-items-center rounded-lg bg-primary/10 text-primary">
+                              <Icon className="size-4" />
+                            </span>
+                            <div className="min-w-0">
+                              <div className="text-sm font-medium truncate">{a.name}</div>
+                              <div className="text-xs text-muted-foreground capitalize">{a.category}</div>
+                            </div>
+                          </div>
+                          <span className="text-xs font-medium text-muted-foreground">{a.distanceKm} km</span>
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
             )}
@@ -170,16 +287,35 @@ function PropertyPage() {
             )}
 
             {tab === "Agent" && (
-              <div className="rounded-2xl bg-[image:var(--gradient-card)] border border-border/60 p-6 shadow-card flex flex-wrap items-center gap-5">
-                <div className="size-16 rounded-2xl bg-[image:var(--gradient-indigo)] grid place-items-center font-display text-xl font-semibold">MA</div>
-                <div className="flex-1 min-w-[200px]">
-                  <div className="font-display text-lg">Maya Achieng</div>
-                  <div className="text-sm text-muted-foreground">Senior Advisor · 12 yrs in {p.location}</div>
-                  <div className="text-xs text-muted-foreground mt-1 flex items-center gap-1"><Star className="size-3 text-primary" /> 4.9 · 138 closed deals</div>
+              <div className="grid md:grid-cols-3 gap-4">
+                <div className="md:col-span-2 rounded-2xl bg-[image:var(--gradient-card)] border border-border/60 p-6 shadow-card flex flex-wrap items-center gap-5">
+                  <div className="size-16 rounded-2xl bg-[image:var(--gradient-indigo)] grid place-items-center font-display text-xl font-semibold text-primary-foreground">
+                    {p.agent.initials}
+                  </div>
+                  <div className="flex-1 min-w-[200px]">
+                    <div className="font-display text-lg">{p.agent.name}</div>
+                    <div className="text-sm text-muted-foreground">{p.agent.title} · {p.agent.yearsExp} yrs in {p.location}</div>
+                    <div className="text-xs text-muted-foreground mt-1 flex items-center gap-1">
+                      <Star className="size-3 text-primary" /> {p.agent.rating} · {p.agent.deals} closed deals
+                    </div>
+                    <div className="mt-2 inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+                      <BadgeCheck className="size-3.5 text-primary" />
+                      <span className="text-foreground font-medium">{p.agent.agency}</span>
+                      <span className="px-1.5 py-0.5 rounded bg-primary/10 text-primary font-semibold">{p.agent.agencyTag}</span>
+                    </div>
+                  </div>
+                  <div className="flex flex-col gap-2">
+                    <button className="h-10 px-4 rounded-full glass text-sm inline-flex items-center gap-2"><MessageCircle className="size-4" /> Message</button>
+                    <button className="h-10 px-4 rounded-full bg-[image:var(--gradient-indigo)] text-primary-foreground text-sm inline-flex items-center gap-2"><Phone className="size-4" /> Call</button>
+                  </div>
                 </div>
-                <div className="flex gap-2">
-                  <button className="h-10 px-4 rounded-full glass text-sm inline-flex items-center gap-2"><MessageCircle className="size-4" /> Message</button>
-                  <button className="h-10 px-4 rounded-full bg-[image:var(--gradient-indigo)] text-primary-foreground text-sm inline-flex items-center gap-2"><Phone className="size-4" /> Call</button>
+                <div className="rounded-2xl bg-[image:var(--gradient-card)] border border-border/60 p-6 shadow-card">
+                  <h4 className="font-display mb-3">Contact</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center gap-2"><Phone className="size-4 text-primary" /> {p.agent.phone}</div>
+                    <div className="flex items-center gap-2"><Mail className="size-4 text-primary" /> {p.agent.email}</div>
+                    <div className="flex items-center gap-2"><Building2 className="size-4 text-primary" /> {p.agent.agency}</div>
+                  </div>
                 </div>
               </div>
             )}
@@ -194,7 +330,9 @@ function PropertyPage() {
                   <div key={rev.n} className="rounded-2xl bg-[image:var(--gradient-card)] border border-border/60 p-5">
                     <div className="flex items-center justify-between">
                       <span className="font-medium">{rev.n}</span>
-                      <span className="text-xs text-primary inline-flex items-center gap-0.5"><Star className="size-3" /><Star className="size-3" /><Star className="size-3" /><Star className="size-3" /><Star className="size-3" /></span>
+                      <span className="text-xs text-primary inline-flex items-center gap-0.5">
+                        {Array.from({ length: 5 }).map((_, i) => <Star key={i} className="size-3" />)}
+                      </span>
                     </div>
                     <p className="mt-1 text-sm text-muted-foreground">{rev.r}</p>
                   </div>
@@ -204,24 +342,62 @@ function PropertyPage() {
           </div>
         </section>
 
-        {/* Related */}
+        {/* Suggestions */}
         <section className="mt-10">
-          <h3 className="font-display text-xl mb-4">More like this</h3>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {more.map((x) => (
+          <div className="flex flex-wrap items-end justify-between gap-3 mb-4">
+            <div>
+              <h3 className="font-display text-2xl">Similar {p.subType.toLowerCase()}s nearby</h3>
+              <p className="text-sm text-muted-foreground">
+                Matched by type & location in {p.city}{priceRange ? ` · Price range ${priceRange}` : ""}
+              </p>
+            </div>
+            <Link to="/search" className="text-sm text-primary hover:underline">See all in {p.city} →</Link>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            {suggestions.map((x) => (
               <Link key={x.id} to="/property/$id" params={{ id: x.id }} className="group rounded-2xl overflow-hidden border border-border/60 bg-[image:var(--gradient-card)] hover:shadow-glow transition">
                 <div className="relative aspect-[4/5]">
                   <img src={x.image} alt={x.title} className="absolute inset-0 size-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                  <span className="absolute top-3 left-3 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-primary text-primary-foreground">
+                    {x.subType}
+                  </span>
                 </div>
                 <div className="p-3">
                   <div className="text-sm font-medium truncate">{x.title}</div>
-                  <div className="text-xs text-muted-foreground">{x.price} · {x.location}</div>
+                  <div className="text-xs text-muted-foreground truncate">{x.location}</div>
+                  <div className="mt-1 flex items-center justify-between">
+                    <span className="text-sm font-semibold text-gradient">{x.price}</span>
+                    <span className="text-[10px] text-muted-foreground">{x.agent.agencyTag}</span>
+                  </div>
                 </div>
               </Link>
             ))}
           </div>
         </section>
       </main>
+    </div>
+  );
+}
+
+function SpecCell({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded-xl bg-surface/60 border border-border/60 px-3 py-2.5">
+      <div className="text-[10px] uppercase tracking-wide text-muted-foreground">{label}</div>
+      <div className="text-sm font-medium capitalize mt-0.5">{value}</div>
+    </div>
+  );
+}
+
+function ScoreBar({ label, value }: { label: string; value: number }) {
+  return (
+    <div className="mb-3">
+      <div className="flex items-center justify-between text-sm mb-1">
+        <span className="text-muted-foreground">{label}</span>
+        <span className="font-medium">{value}/100</span>
+      </div>
+      <div className="h-2 rounded-full bg-surface/60 overflow-hidden">
+        <div className="h-full bg-[image:var(--gradient-indigo)]" style={{ width: `${value}%` }} />
+      </div>
     </div>
   );
 }
@@ -233,7 +409,7 @@ function Chart({ values }: { values: number[] }) {
     const y = h - ((v - min) / (max - min || 1)) * (h - 20) - 10;
     return [x, y] as const;
   });
-  const path = points.map((p, i) => (i === 0 ? `M${p[0]},${p[1]}` : `L${p[0]},${p[1]}`)).join(" ");
+  const path = points.map((pt, i) => (i === 0 ? `M${pt[0]},${pt[1]}` : `L${pt[0]},${pt[1]}`)).join(" ");
   const area = `${path} L${w},${h} L0,${h} Z`;
 
   return (
