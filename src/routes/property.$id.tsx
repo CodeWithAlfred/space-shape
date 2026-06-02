@@ -240,7 +240,7 @@ function PropertyPage() {
                     <span className="text-xs text-muted-foreground">{p.amenities.length} within 3 km</span>
                   </div>
                   <div className="grid sm:grid-cols-2 gap-2.5">
-                    {p.amenities.map((a) => {
+                    {p.amenities.map((a: Amenity) => {
                       const Icon = amenityIcon[a.category];
                       return (
                         <div key={a.name} className="flex items-center justify-between rounded-xl bg-surface/60 border border-border/60 px-3.5 py-2.5">
