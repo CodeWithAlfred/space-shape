@@ -1,5 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { TopNav } from "@/components/TopNav";
+import type { Property } from "@/lib/properties";
 import { ContactAgencyDialog } from "@/components/ContactAgencyDialog";
 import { getAgentBySlug, propertiesByAgentSlug } from "@/lib/properties";
 import {
