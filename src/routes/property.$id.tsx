@@ -310,15 +310,22 @@ function PropertyPage() {
                     <div className="text-xs text-muted-foreground mt-1 flex items-center gap-1">
                       <Star className="size-3 text-primary" /> {p.agent.rating} · {p.agent.deals} closed deals
                     </div>
-                    <div className="mt-2 inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+                    <Link to="/agency/$slug" params={{ slug: p.agent.slug }} className="mt-2 inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-primary transition">
                       <BadgeCheck className="size-3.5 text-primary" />
                       <span className="text-foreground font-medium">{p.agent.agency}</span>
                       <span className="px-1.5 py-0.5 rounded bg-primary/10 text-primary font-semibold">{p.agent.agencyTag}</span>
-                    </div>
+                      <span className="text-primary">· View profile →</span>
+                    </Link>
                   </div>
                   <div className="flex flex-col gap-2">
-                    <button className="h-10 px-4 rounded-full glass text-sm inline-flex items-center gap-2"><MessageCircle className="size-4" /> Message</button>
-                    <button className="h-10 px-4 rounded-full bg-[image:var(--gradient-indigo)] text-primary-foreground text-sm inline-flex items-center gap-2"><Phone className="size-4" /> Call</button>
+                    <ContactAgencyDialog
+                      agent={p.agent}
+                      propertyTitle={p.title}
+                      trigger={
+                        <button className="h-10 px-4 rounded-full bg-[image:var(--gradient-indigo)] text-primary-foreground text-sm inline-flex items-center gap-2 shadow-glow"><MessageCircle className="size-4" /> Message</button>
+                      }
+                    />
+                    <a href={`tel:${p.agent.phone}`} className="h-10 px-4 rounded-full glass text-sm inline-flex items-center gap-2"><Phone className="size-4" /> Call</a>
                   </div>
                 </div>
                 <div className="rounded-2xl bg-[image:var(--gradient-card)] border border-border/60 p-6 shadow-card">
@@ -328,7 +335,11 @@ function PropertyPage() {
                     <div className="flex items-center gap-2"><Mail className="size-4 text-primary" /> {p.agent.email}</div>
                     <div className="flex items-center gap-2"><Building2 className="size-4 text-primary" /> {p.agent.agency}</div>
                   </div>
+                  <Link to="/agency/$slug" params={{ slug: p.agent.slug }} className="mt-4 inline-flex w-full justify-center h-9 items-center gap-2 rounded-full bg-primary/10 text-primary text-sm font-medium hover:bg-primary/20">
+                    Visit agency profile →
+                  </Link>
                 </div>
+
               </div>
             )}
 
