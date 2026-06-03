@@ -1,12 +1,18 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState, useMemo } from "react";
 import { TopNav } from "@/components/TopNav";
-import { getProperty, properties, similarProperties, type Amenity } from "@/lib/properties";
+import { PropertyGallery } from "@/components/PropertyGallery";
+import { ContactAgencyDialog } from "@/components/ContactAgencyDialog";
+import {
+  getProperty, similarProperties, propertyGallery, DEMO_VIDEO_URL,
+  type Amenity,
+} from "@/lib/properties";
 import {
   ArrowLeft, MapPin, Sparkles, TrendingUp, MessageCircle, Phone, Mail, Star, Heart, Share2,
   Shield, Footprints, Building2, Bed, Bath, Ruler, Tag, ShoppingBag, GraduationCap,
   HeartPulse, Dumbbell, Bus, Trees, UtensilsCrossed, Landmark, BadgeCheck,
 } from "lucide-react";
+
 
 export const Route = createFileRoute("/property/$id")({
   head: ({ params }) => {
