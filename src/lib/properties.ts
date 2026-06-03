@@ -201,3 +201,21 @@ export const similarProperties = (p: Property, limit = 4) => {
     .filter((x, i, arr) => arr.findIndex((y) => y.id === x.id) === i)
     .slice(0, limit);
 };
+
+export const DEMO_VIDEO_URL =
+  "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4";
+
+const allImages = [p1, p2, p3, p4, p5, p6, p7, p8];
+
+export const propertyGallery = (p: Property): string[] => {
+  const startIdx = allImages.indexOf(p.image);
+  const rotated = [...allImages.slice(startIdx), ...allImages.slice(0, startIdx)];
+  return rotated.slice(0, 6);
+};
+
+export const getAgentBySlug = (slug: string) =>
+  properties.map((p) => p.agent).find((a) => a.slug === slug);
+
+export const propertiesByAgentSlug = (slug: string) =>
+  properties.filter((p) => p.agent.slug === slug);
+
