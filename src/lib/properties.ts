@@ -20,6 +20,7 @@ export type Amenity = {
 };
 
 export type Agent = {
+  slug: string;
   name: string;
   initials: string;
   title: string;
@@ -27,10 +28,17 @@ export type Agent = {
   agencyTag: string; // e.g. "Knight Frank Kenya"
   phone: string;
   email: string;
+  website: string;
+  hq: string;
+  founded: number;
+  about: string;
   yearsExp: number;
   deals: number;
   rating: number;
+  followers: number;
+  specialties: string[];
 };
+
 
 export type Property = {
   id: string;
