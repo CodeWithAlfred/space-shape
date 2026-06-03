@@ -71,24 +71,15 @@ function PropertyPage() {
           <ArrowLeft className="size-4" /> Back to feed
         </Link>
 
-        {/* Hero */}
-        <section className="grid md:grid-cols-[1.6fr_1fr] gap-3 rounded-3xl overflow-hidden border border-border/60 shadow-card">
-          <div className="relative aspect-[4/3] md:aspect-auto">
-            <img src={p.image} alt={p.title} className="absolute inset-0 size-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-background/60 to-transparent" />
-            <div className="absolute top-4 left-4 flex gap-2">
-              <span className="px-3 py-1 rounded-full text-xs font-medium bg-primary text-primary-foreground shadow-glow">{listingBadge}</span>
-              <span className="px-3 py-1 rounded-full text-xs font-medium glass">{p.subType}</span>
-            </div>
+        {/* Hero gallery */}
+        <div className="relative">
+          <div className="absolute top-4 left-4 z-10 flex gap-2">
+            <span className="px-3 py-1 rounded-full text-xs font-medium bg-primary text-primary-foreground shadow-glow">{listingBadge}</span>
+            <span className="px-3 py-1 rounded-full text-xs font-medium glass">{p.subType}</span>
           </div>
-          <div className="grid grid-cols-2 grid-rows-2 gap-3 p-3 bg-surface/40">
-            {properties.slice(0, 4).map((x) => (
-              <div key={x.id} className="relative overflow-hidden rounded-2xl">
-                <img src={x.image} alt="" className="absolute inset-0 size-full object-cover" />
-              </div>
-            ))}
-          </div>
-        </section>
+          <PropertyGallery images={propertyGallery(p)} videoUrl={DEMO_VIDEO_URL} />
+        </div>
+
 
         {/* Header row */}
         <section className="mt-6 flex flex-wrap items-start justify-between gap-4">
