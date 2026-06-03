@@ -70,7 +70,7 @@ function AgencyPage() {
                 <span className="inline-flex items-center gap-1"><Users className="size-3.5" /> {agent.followers.toLocaleString()} followers</span>
               </div>
               <div className="mt-3 flex flex-wrap gap-1.5">
-                {agent.specialties.map((s) => (
+                {agent.specialties.map((s: string) => (
                   <span key={s} className="text-xs px-2.5 py-1 rounded-full border border-border bg-surface/60">{s}</span>
                 ))}
               </div>
