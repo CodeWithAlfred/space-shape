@@ -1,12 +1,18 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState, useMemo } from "react";
 import { TopNav } from "@/components/TopNav";
-import { getProperty, properties, similarProperties, type Amenity } from "@/lib/properties";
+import { PropertyGallery } from "@/components/PropertyGallery";
+import { ContactAgencyDialog } from "@/components/ContactAgencyDialog";
+import {
+  getProperty, similarProperties, propertyGallery, DEMO_VIDEO_URL,
+  type Amenity,
+} from "@/lib/properties";
 import {
   ArrowLeft, MapPin, Sparkles, TrendingUp, MessageCircle, Phone, Mail, Star, Heart, Share2,
   Shield, Footprints, Building2, Bed, Bath, Ruler, Tag, ShoppingBag, GraduationCap,
   HeartPulse, Dumbbell, Bus, Trees, UtensilsCrossed, Landmark, BadgeCheck,
 } from "lucide-react";
+
 
 export const Route = createFileRoute("/property/$id")({
   head: ({ params }) => {
@@ -65,24 +71,15 @@ function PropertyPage() {
           <ArrowLeft className="size-4" /> Back to feed
         </Link>
 
-        {/* Hero */}
-        <section className="grid md:grid-cols-[1.6fr_1fr] gap-3 rounded-3xl overflow-hidden border border-border/60 shadow-card">
-          <div className="relative aspect-[4/3] md:aspect-auto">
-            <img src={p.image} alt={p.title} className="absolute inset-0 size-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-background/60 to-transparent" />
-            <div className="absolute top-4 left-4 flex gap-2">
-              <span className="px-3 py-1 rounded-full text-xs font-medium bg-primary text-primary-foreground shadow-glow">{listingBadge}</span>
-              <span className="px-3 py-1 rounded-full text-xs font-medium glass">{p.subType}</span>
-            </div>
+        {/* Hero gallery */}
+        <div className="relative">
+          <div className="absolute top-4 left-4 z-10 flex gap-2">
+            <span className="px-3 py-1 rounded-full text-xs font-medium bg-primary text-primary-foreground shadow-glow">{listingBadge}</span>
+            <span className="px-3 py-1 rounded-full text-xs font-medium glass">{p.subType}</span>
           </div>
-          <div className="grid grid-cols-2 grid-rows-2 gap-3 p-3 bg-surface/40">
-            {properties.slice(0, 4).map((x) => (
-              <div key={x.id} className="relative overflow-hidden rounded-2xl">
-                <img src={x.image} alt="" className="absolute inset-0 size-full object-cover" />
-              </div>
-            ))}
-          </div>
-        </section>
+          <PropertyGallery images={propertyGallery(p)} videoUrl={DEMO_VIDEO_URL} />
+        </div>
+
 
         {/* Header row */}
         <section className="mt-6 flex flex-wrap items-start justify-between gap-4">
@@ -124,24 +121,39 @@ function PropertyPage() {
 
         {/* Listed-by strip */}
         <section className="mt-5 rounded-2xl border border-border/60 bg-[image:var(--gradient-card)] p-4 flex flex-wrap items-center gap-4 shadow-card">
-          <div className="size-12 rounded-xl bg-[image:var(--gradient-indigo)] grid place-items-center font-display font-semibold text-primary-foreground">
+          <Link to="/agency/$slug" params={{ slug: p.agent.slug }} className="size-12 rounded-xl bg-[image:var(--gradient-indigo)] grid place-items-center font-display font-semibold text-primary-foreground hover:shadow-glow transition">
             {p.agent.initials}
-          </div>
+          </Link>
           <div className="flex-1 min-w-[220px]">
             <div className="flex items-center gap-2">
               <span className="font-medium">{p.agent.name}</span>
               <span className="text-xs text-muted-foreground">· {p.agent.title}</span>
             </div>
             <div className="text-xs text-muted-foreground inline-flex items-center gap-1.5 mt-0.5">
-              <BadgeCheck className="size-3.5 text-primary" /> Listed by <span className="font-medium text-foreground">{p.agent.agency}</span>
+              <BadgeCheck className="size-3.5 text-primary" /> Listed by{" "}
+              <Link to="/agency/$slug" params={{ slug: p.agent.slug }} className="font-medium text-foreground hover:text-primary transition">
+                {p.agent.agency}
+              </Link>
               <span className="px-1.5 py-0.5 rounded bg-primary/10 text-primary text-[10px] font-semibold">{p.agent.agencyTag}</span>
             </div>
           </div>
           <div className="flex gap-2">
-            <button className="h-9 px-3 rounded-full glass text-sm inline-flex items-center gap-2"><MessageCircle className="size-4" /> Message</button>
-            <button className="h-9 px-3 rounded-full glass text-sm inline-flex items-center gap-2"><Phone className="size-4" /> Call</button>
+            <ContactAgencyDialog
+              agent={p.agent}
+              propertyTitle={p.title}
+              trigger={
+                <button className="h-9 px-3 rounded-full bg-[image:var(--gradient-indigo)] text-primary-foreground text-sm inline-flex items-center gap-2 shadow-glow">
+                  <MessageCircle className="size-4" /> Contact agency
+                </button>
+              }
+            />
+            <a href={`tel:${p.agent.phone}`} className="h-9 px-3 rounded-full glass text-sm inline-flex items-center gap-2"><Phone className="size-4" /> Call</a>
+            <Link to="/agency/$slug" params={{ slug: p.agent.slug }} className="h-9 px-3 rounded-full glass text-sm inline-flex items-center gap-2">
+              <Building2 className="size-4" /> View profile
+            </Link>
           </div>
         </section>
+
 
         {/* SpaCy assistant */}
         <section className="mt-5 rounded-2xl border border-primary/30 bg-primary/5 p-5 flex flex-wrap items-center gap-4">
@@ -298,15 +310,22 @@ function PropertyPage() {
                     <div className="text-xs text-muted-foreground mt-1 flex items-center gap-1">
                       <Star className="size-3 text-primary" /> {p.agent.rating} · {p.agent.deals} closed deals
                     </div>
-                    <div className="mt-2 inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+                    <Link to="/agency/$slug" params={{ slug: p.agent.slug }} className="mt-2 inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-primary transition">
                       <BadgeCheck className="size-3.5 text-primary" />
                       <span className="text-foreground font-medium">{p.agent.agency}</span>
                       <span className="px-1.5 py-0.5 rounded bg-primary/10 text-primary font-semibold">{p.agent.agencyTag}</span>
-                    </div>
+                      <span className="text-primary">· View profile →</span>
+                    </Link>
                   </div>
                   <div className="flex flex-col gap-2">
-                    <button className="h-10 px-4 rounded-full glass text-sm inline-flex items-center gap-2"><MessageCircle className="size-4" /> Message</button>
-                    <button className="h-10 px-4 rounded-full bg-[image:var(--gradient-indigo)] text-primary-foreground text-sm inline-flex items-center gap-2"><Phone className="size-4" /> Call</button>
+                    <ContactAgencyDialog
+                      agent={p.agent}
+                      propertyTitle={p.title}
+                      trigger={
+                        <button className="h-10 px-4 rounded-full bg-[image:var(--gradient-indigo)] text-primary-foreground text-sm inline-flex items-center gap-2 shadow-glow"><MessageCircle className="size-4" /> Message</button>
+                      }
+                    />
+                    <a href={`tel:${p.agent.phone}`} className="h-10 px-4 rounded-full glass text-sm inline-flex items-center gap-2"><Phone className="size-4" /> Call</a>
                   </div>
                 </div>
                 <div className="rounded-2xl bg-[image:var(--gradient-card)] border border-border/60 p-6 shadow-card">
@@ -316,7 +335,11 @@ function PropertyPage() {
                     <div className="flex items-center gap-2"><Mail className="size-4 text-primary" /> {p.agent.email}</div>
                     <div className="flex items-center gap-2"><Building2 className="size-4 text-primary" /> {p.agent.agency}</div>
                   </div>
+                  <Link to="/agency/$slug" params={{ slug: p.agent.slug }} className="mt-4 inline-flex w-full justify-center h-9 items-center gap-2 rounded-full bg-primary/10 text-primary text-sm font-medium hover:bg-primary/20">
+                    Visit agency profile →
+                  </Link>
                 </div>
+
               </div>
             )}
 

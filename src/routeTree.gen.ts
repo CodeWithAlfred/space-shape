@@ -13,6 +13,7 @@ import { Route as SearchRouteImport } from './routes/search'
 import { Route as FypRouteImport } from './routes/fyp'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PropertyIdRouteImport } from './routes/property.$id'
+import { Route as AgencySlugRouteImport } from './routes/agency.$slug'
 
 const SearchRoute = SearchRouteImport.update({
   id: '/search',
@@ -34,17 +35,24 @@ const PropertyIdRoute = PropertyIdRouteImport.update({
   path: '/property/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AgencySlugRoute = AgencySlugRouteImport.update({
+  id: '/agency/$slug',
+  path: '/agency/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/fyp': typeof FypRoute
   '/search': typeof SearchRoute
+  '/agency/$slug': typeof AgencySlugRoute
   '/property/$id': typeof PropertyIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/fyp': typeof FypRoute
   '/search': typeof SearchRoute
+  '/agency/$slug': typeof AgencySlugRoute
   '/property/$id': typeof PropertyIdRoute
 }
 export interface FileRoutesById {
@@ -52,20 +60,22 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/fyp': typeof FypRoute
   '/search': typeof SearchRoute
+  '/agency/$slug': typeof AgencySlugRoute
   '/property/$id': typeof PropertyIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/fyp' | '/search' | '/property/$id'
+  fullPaths: '/' | '/fyp' | '/search' | '/agency/$slug' | '/property/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/fyp' | '/search' | '/property/$id'
-  id: '__root__' | '/' | '/fyp' | '/search' | '/property/$id'
+  to: '/' | '/fyp' | '/search' | '/agency/$slug' | '/property/$id'
+  id: '__root__' | '/' | '/fyp' | '/search' | '/agency/$slug' | '/property/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   FypRoute: typeof FypRoute
   SearchRoute: typeof SearchRoute
+  AgencySlugRoute: typeof AgencySlugRoute
   PropertyIdRoute: typeof PropertyIdRoute
 }
 
@@ -99,6 +109,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PropertyIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/agency/$slug': {
+      id: '/agency/$slug'
+      path: '/agency/$slug'
+      fullPath: '/agency/$slug'
+      preLoaderRoute: typeof AgencySlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -106,6 +123,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   FypRoute: FypRoute,
   SearchRoute: SearchRoute,
+  AgencySlugRoute: AgencySlugRoute,
   PropertyIdRoute: PropertyIdRoute,
 }
 export const routeTree = rootRouteImport
