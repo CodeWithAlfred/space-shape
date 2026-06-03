@@ -121,24 +121,39 @@ function PropertyPage() {
 
         {/* Listed-by strip */}
         <section className="mt-5 rounded-2xl border border-border/60 bg-[image:var(--gradient-card)] p-4 flex flex-wrap items-center gap-4 shadow-card">
-          <div className="size-12 rounded-xl bg-[image:var(--gradient-indigo)] grid place-items-center font-display font-semibold text-primary-foreground">
+          <Link to="/agency/$slug" params={{ slug: p.agent.slug }} className="size-12 rounded-xl bg-[image:var(--gradient-indigo)] grid place-items-center font-display font-semibold text-primary-foreground hover:shadow-glow transition">
             {p.agent.initials}
-          </div>
+          </Link>
           <div className="flex-1 min-w-[220px]">
             <div className="flex items-center gap-2">
               <span className="font-medium">{p.agent.name}</span>
               <span className="text-xs text-muted-foreground">· {p.agent.title}</span>
             </div>
             <div className="text-xs text-muted-foreground inline-flex items-center gap-1.5 mt-0.5">
-              <BadgeCheck className="size-3.5 text-primary" /> Listed by <span className="font-medium text-foreground">{p.agent.agency}</span>
+              <BadgeCheck className="size-3.5 text-primary" /> Listed by{" "}
+              <Link to="/agency/$slug" params={{ slug: p.agent.slug }} className="font-medium text-foreground hover:text-primary transition">
+                {p.agent.agency}
+              </Link>
               <span className="px-1.5 py-0.5 rounded bg-primary/10 text-primary text-[10px] font-semibold">{p.agent.agencyTag}</span>
             </div>
           </div>
           <div className="flex gap-2">
-            <button className="h-9 px-3 rounded-full glass text-sm inline-flex items-center gap-2"><MessageCircle className="size-4" /> Message</button>
-            <button className="h-9 px-3 rounded-full glass text-sm inline-flex items-center gap-2"><Phone className="size-4" /> Call</button>
+            <ContactAgencyDialog
+              agent={p.agent}
+              propertyTitle={p.title}
+              trigger={
+                <button className="h-9 px-3 rounded-full bg-[image:var(--gradient-indigo)] text-primary-foreground text-sm inline-flex items-center gap-2 shadow-glow">
+                  <MessageCircle className="size-4" /> Contact agency
+                </button>
+              }
+            />
+            <a href={`tel:${p.agent.phone}`} className="h-9 px-3 rounded-full glass text-sm inline-flex items-center gap-2"><Phone className="size-4" /> Call</a>
+            <Link to="/agency/$slug" params={{ slug: p.agent.slug }} className="h-9 px-3 rounded-full glass text-sm inline-flex items-center gap-2">
+              <Building2 className="size-4" /> View profile
+            </Link>
           </div>
         </section>
+
 
         {/* SpaCy assistant */}
         <section className="mt-5 rounded-2xl border border-primary/30 bg-primary/5 p-5 flex flex-wrap items-center gap-4">
