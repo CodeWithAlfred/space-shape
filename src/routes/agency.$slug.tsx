@@ -133,7 +133,7 @@ function AgencyPage() {
             </div>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-            {listings.map((x) => (
+            {listings.map((x: Property) => (
               <Link key={x.id} to="/property/$id" params={{ id: x.id }} className="group rounded-2xl overflow-hidden border border-border/60 bg-[image:var(--gradient-card)] hover:shadow-glow transition">
                 <div className="relative aspect-[4/5]">
                   <img src={x.image} alt={x.title} className="absolute inset-0 size-full object-cover group-hover:scale-105 transition-transform duration-700" />
