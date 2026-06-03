@@ -68,11 +68,12 @@ export type Property = {
 };
 
 const agents: Agent[] = [
-  { name: "Maya Achieng", initials: "MA", title: "Senior Advisor", agency: "Knight Frank Kenya", agencyTag: "KF·KE", phone: "+254 712 884 220", email: "maya@knightfrank.co.ke", yearsExp: 12, deals: 138, rating: 4.9 },
-  { name: "Brian Otieno", initials: "BO", title: "Commercial Lead", agency: "HassConsult Realty", agencyTag: "HASS", phone: "+254 733 410 902", email: "brian@hassconsult.co.ke", yearsExp: 9, deals: 96, rating: 4.8 },
-  { name: "Sasha Kimani", initials: "SK", title: "Luxury Specialist", agency: "Pam Golding Properties", agencyTag: "PGP", phone: "+254 720 552 118", email: "sasha@pamgolding.co.ke", yearsExp: 14, deals: 204, rating: 4.95 },
-  { name: "Jared Mwangi", initials: "JM", title: "Investment Broker", agency: "Cytonn Real Estate", agencyTag: "CYT", phone: "+254 701 339 477", email: "jared@cytonn.com", yearsExp: 7, deals: 71, rating: 4.7 },
+  { slug: "maya-achieng", name: "Maya Achieng", initials: "MA", title: "Senior Advisor", agency: "Knight Frank Kenya", agencyTag: "KF·KE", phone: "+254 712 884 220", email: "maya@knightfrank.co.ke", website: "knightfrank.co.ke", hq: "Westlands, Nairobi", founded: 2003, about: "Knight Frank Kenya is the local arm of the global property consultancy, advising on prime residential and commercial assets across East Africa.", yearsExp: 12, deals: 138, rating: 4.9, followers: 4820, specialties: ["Prime Residential", "Penthouses", "Investment Advisory"] },
+  { slug: "brian-otieno", name: "Brian Otieno", initials: "BO", title: "Commercial Lead", agency: "HassConsult Realty", agencyTag: "HASS", phone: "+254 733 410 902", email: "brian@hassconsult.co.ke", website: "hassconsult.co.ke", hq: "ABC Place, Westlands", founded: 1992, about: "HassConsult is one of Kenya's pioneer real-estate firms — developer of marquee residential estates and Grade-A office space.", yearsExp: 9, deals: 96, rating: 4.8, followers: 3110, specialties: ["Grade-A Office", "Mixed-Use", "Leasing"] },
+  { slug: "sasha-kimani", name: "Sasha Kimani", initials: "SK", title: "Luxury Specialist", agency: "Pam Golding Properties", agencyTag: "PGP", phone: "+254 720 552 118", email: "sasha@pamgolding.co.ke", website: "pamgolding.co.ke", hq: "Karen, Nairobi", founded: 1976, about: "Africa's leading luxury property network, representing premium homes and estates across Nairobi, Lagos and Cape Town.", yearsExp: 14, deals: 204, rating: 4.95, followers: 6840, specialties: ["Luxury Villas", "Estates", "International Buyers"] },
+  { slug: "jared-mwangi", name: "Jared Mwangi", initials: "JM", title: "Investment Broker", agency: "Cytonn Real Estate", agencyTag: "CYT", phone: "+254 701 339 477", email: "jared@cytonn.com", website: "cytonn.com", hq: "The Chancery, Nairobi", founded: 2014, about: "Cytonn structures yield-driven real-estate investments, from co-working suites to retail storefronts across the EAC region.", yearsExp: 7, deals: 71, rating: 4.7, followers: 2210, specialties: ["Yield Investing", "Retail", "Co-working"] },
 ];
+
 
 const amenitySets: Record<string, Amenity[]> = {
   kilimani: [
