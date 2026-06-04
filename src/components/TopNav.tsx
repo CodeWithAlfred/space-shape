@@ -51,10 +51,13 @@ export function TopNav() {
           </button>
           {user ? (
             <>
-              <div className="hidden sm:flex items-center gap-2 h-9 px-3 rounded-full glass text-sm">
+              <Link
+                to="/profile"
+                className="hidden sm:flex items-center gap-2 h-9 px-3 rounded-full glass text-sm hover:bg-white/5 transition"
+              >
                 <UserIcon className="size-4 text-muted-foreground" />
                 <span className="max-w-[140px] truncate">{user.email}</span>
-              </div>
+              </Link>
               <button
                 onClick={() => signOut()}
                 className="size-9 grid place-items-center rounded-full glass hover:bg-white/5 transition"
