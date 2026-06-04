@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as FypRouteImport } from './routes/fyp'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PropertyIdRouteImport } from './routes/property.$id'
 import { Route as AgencySlugRouteImport } from './routes/agency.$slug'
@@ -23,6 +24,11 @@ const SearchRoute = SearchRouteImport.update({
 const FypRoute = FypRouteImport.update({
   id: '/fyp',
   path: '/fyp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -43,6 +49,7 @@ const AgencySlugRoute = AgencySlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/fyp': typeof FypRoute
   '/search': typeof SearchRoute
   '/agency/$slug': typeof AgencySlugRoute
@@ -50,6 +57,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/fyp': typeof FypRoute
   '/search': typeof SearchRoute
   '/agency/$slug': typeof AgencySlugRoute
@@ -58,6 +66,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/fyp': typeof FypRoute
   '/search': typeof SearchRoute
   '/agency/$slug': typeof AgencySlugRoute
@@ -65,14 +74,28 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/fyp' | '/search' | '/agency/$slug' | '/property/$id'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/fyp'
+    | '/search'
+    | '/agency/$slug'
+    | '/property/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/fyp' | '/search' | '/agency/$slug' | '/property/$id'
-  id: '__root__' | '/' | '/fyp' | '/search' | '/agency/$slug' | '/property/$id'
+  to: '/' | '/auth' | '/fyp' | '/search' | '/agency/$slug' | '/property/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/auth'
+    | '/fyp'
+    | '/search'
+    | '/agency/$slug'
+    | '/property/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthRoute: typeof AuthRoute
   FypRoute: typeof FypRoute
   SearchRoute: typeof SearchRoute
   AgencySlugRoute: typeof AgencySlugRoute
@@ -93,6 +116,13 @@ declare module '@tanstack/react-router' {
       path: '/fyp'
       fullPath: '/fyp'
       preLoaderRoute: typeof FypRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -121,6 +151,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthRoute: AuthRoute,
   FypRoute: FypRoute,
   SearchRoute: SearchRoute,
   AgencySlugRoute: AgencySlugRoute,
