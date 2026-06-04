@@ -2,7 +2,9 @@
 
 import { createLovableAuth } from "@lovable.dev/cloud-auth-js";
 import { supabase } from "../supabase/client";
-const lovableAuth = createLovableAuth();
+
+let _lovableAuth: ReturnType<typeof createLovableAuth> | undefined;
+const getLovableAuth = () => (_lovableAuth ??= createLovableAuth());
 
 type SignInOptions = {
   redirect_uri?: string;
