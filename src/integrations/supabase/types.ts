@@ -14,7 +14,105 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      listings: {
+        Row: {
+          cover_url: string | null
+          created_at: string
+          currency: string
+          description: string | null
+          id: string
+          listing_type: string
+          location: string | null
+          owner_id: string
+          price: number | null
+          property_type: string
+          status: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          cover_url?: string | null
+          created_at?: string
+          currency?: string
+          description?: string | null
+          id?: string
+          listing_type?: string
+          location?: string | null
+          owner_id: string
+          price?: number | null
+          property_type: string
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          cover_url?: string | null
+          created_at?: string
+          currency?: string
+          description?: string | null
+          id?: string
+          listing_type?: string
+          location?: string | null
+          owner_id?: string
+          price?: number | null
+          property_type?: string
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          agency_name: string | null
+          agency_slug: string | null
+          avatar_url: string | null
+          bio: string | null
+          career: string | null
+          created_at: string
+          full_name: string | null
+          headline: string | null
+          id: string
+          interests: string[]
+          location: string | null
+          updated_at: string
+          username: string | null
+          website: string | null
+        }
+        Insert: {
+          agency_name?: string | null
+          agency_slug?: string | null
+          avatar_url?: string | null
+          bio?: string | null
+          career?: string | null
+          created_at?: string
+          full_name?: string | null
+          headline?: string | null
+          id: string
+          interests?: string[]
+          location?: string | null
+          updated_at?: string
+          username?: string | null
+          website?: string | null
+        }
+        Update: {
+          agency_name?: string | null
+          agency_slug?: string | null
+          avatar_url?: string | null
+          bio?: string | null
+          career?: string | null
+          created_at?: string
+          full_name?: string | null
+          headline?: string | null
+          id?: string
+          interests?: string[]
+          location?: string | null
+          updated_at?: string
+          username?: string | null
+          website?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
