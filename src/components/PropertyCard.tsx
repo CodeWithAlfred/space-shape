@@ -24,7 +24,7 @@ export function PropertyCard({ p }: { p: Property }) {
           </span>
         </div>
         <div className="absolute top-3 right-3 opacity-90 group-hover:opacity-100 transition">
-          <SaveButton listingId={p.id.split("-")[0] ? p.id : p.id} compact />
+          <SaveButton listingId={p.id} compact />
         </div>
 
         <div className="absolute bottom-3 left-3 right-3">
