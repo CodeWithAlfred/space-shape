@@ -1,14 +1,12 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Bell, Sparkles, LogOut, User as UserIcon } from "lucide-react";
+import { Bell, Sparkles, LogOut, User as UserIcon, Bookmark, Inbox, Search, Home } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 
 const items = [
-  { to: "/", label: "Home" },
-  { to: "/fyp", label: "For You" },
-  { to: "/search", label: "Search" },
-  { to: "/compare", label: "Compare" },
-  { to: "/agents", label: "Agents" },
-  { to: "/analytics", label: "Analytics" },
+  { to: "/fyp", label: "Feed", icon: Home },
+  { to: "/search", label: "Search", icon: Search },
+  { to: "/saved", label: "Saved", icon: Bookmark },
+  { to: "/inbox", label: "Inbox", icon: Inbox },
 ] as const;
 
 export function TopNav() {
@@ -27,17 +25,19 @@ export function TopNav() {
 
         <nav className="hidden md:flex items-center gap-1">
           {items.map((i) => {
-            const active = i.to === "/" ? pathname === "/" : pathname.startsWith(i.to);
+            const active = pathname.startsWith(i.to);
+            const Icon = i.icon;
             return (
               <Link
                 key={i.to}
                 to={i.to}
-                className={`px-3 py-1.5 rounded-full text-sm transition ${
+                className={`px-3 py-1.5 rounded-full text-sm transition inline-flex items-center gap-1.5 ${
                   active
                     ? "bg-primary/15 text-foreground"
                     : "text-muted-foreground hover:text-foreground hover:bg-white/5"
                 }`}
               >
+                <Icon className="size-3.5" />
                 {i.label}
               </Link>
             );

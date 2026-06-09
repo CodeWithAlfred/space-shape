@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { Heart, MapPin, Sparkles, TrendingUp } from "lucide-react";
+import { MapPin, Sparkles, TrendingUp } from "lucide-react";
 import type { Property } from "@/lib/properties";
+import { SaveButton } from "@/components/SaveButton";
 
 export function PropertyCard({ p }: { p: Property }) {
   return (
@@ -22,12 +23,9 @@ export function PropertyCard({ p }: { p: Property }) {
             <TrendingUp className="size-3 text-primary" /> Yield {p.yieldPct}%
           </span>
         </div>
-        <button
-          onClick={(e) => e.preventDefault()}
-          className="absolute top-3 right-3 size-8 grid place-items-center rounded-full glass opacity-0 group-hover:opacity-100 transition hover:bg-primary/20"
-        >
-          <Heart className="size-4" />
-        </button>
+        <div className="absolute top-3 right-3 opacity-90 group-hover:opacity-100 transition">
+          <SaveButton listingId={p.id} compact />
+        </div>
 
         <div className="absolute bottom-3 left-3 right-3">
           <h3 className="font-display font-semibold text-base leading-tight">{p.title}</h3>
