@@ -10,11 +10,16 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SearchRouteImport } from './routes/search'
+import { Route as SavedRouteImport } from './routes/saved'
 import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as OnboardingRouteImport } from './routes/onboarding'
+import { Route as InboxRouteImport } from './routes/inbox'
 import { Route as FypRouteImport } from './routes/fyp'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PropertyIdRouteImport } from './routes/property.$id'
+import { Route as InboxUserIdRouteImport } from './routes/inbox.$userId'
+import { Route as CollectionIdRouteImport } from './routes/collection.$id'
 import { Route as AgencySlugRouteImport } from './routes/agency.$slug'
 
 const SearchRoute = SearchRouteImport.update({
@@ -22,9 +27,24 @@ const SearchRoute = SearchRouteImport.update({
   path: '/search',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SavedRoute = SavedRouteImport.update({
+  id: '/saved',
+  path: '/saved',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProfileRoute = ProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OnboardingRoute = OnboardingRouteImport.update({
+  id: '/onboarding',
+  path: '/onboarding',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InboxRoute = InboxRouteImport.update({
+  id: '/inbox',
+  path: '/inbox',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FypRoute = FypRouteImport.update({
@@ -47,6 +67,16 @@ const PropertyIdRoute = PropertyIdRouteImport.update({
   path: '/property/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InboxUserIdRoute = InboxUserIdRouteImport.update({
+  id: '/$userId',
+  path: '/$userId',
+  getParentRoute: () => InboxRoute,
+} as any)
+const CollectionIdRoute = CollectionIdRouteImport.update({
+  id: '/collection/$id',
+  path: '/collection/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AgencySlugRoute = AgencySlugRouteImport.update({
   id: '/agency/$slug',
   path: '/agency/$slug',
@@ -57,18 +87,28 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/fyp': typeof FypRoute
+  '/inbox': typeof InboxRouteWithChildren
+  '/onboarding': typeof OnboardingRoute
   '/profile': typeof ProfileRoute
+  '/saved': typeof SavedRoute
   '/search': typeof SearchRoute
   '/agency/$slug': typeof AgencySlugRoute
+  '/collection/$id': typeof CollectionIdRoute
+  '/inbox/$userId': typeof InboxUserIdRoute
   '/property/$id': typeof PropertyIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/fyp': typeof FypRoute
+  '/inbox': typeof InboxRouteWithChildren
+  '/onboarding': typeof OnboardingRoute
   '/profile': typeof ProfileRoute
+  '/saved': typeof SavedRoute
   '/search': typeof SearchRoute
   '/agency/$slug': typeof AgencySlugRoute
+  '/collection/$id': typeof CollectionIdRoute
+  '/inbox/$userId': typeof InboxUserIdRoute
   '/property/$id': typeof PropertyIdRoute
 }
 export interface FileRoutesById {
@@ -76,9 +116,14 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/fyp': typeof FypRoute
+  '/inbox': typeof InboxRouteWithChildren
+  '/onboarding': typeof OnboardingRoute
   '/profile': typeof ProfileRoute
+  '/saved': typeof SavedRoute
   '/search': typeof SearchRoute
   '/agency/$slug': typeof AgencySlugRoute
+  '/collection/$id': typeof CollectionIdRoute
+  '/inbox/$userId': typeof InboxUserIdRoute
   '/property/$id': typeof PropertyIdRoute
 }
 export interface FileRouteTypes {
@@ -87,27 +132,42 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/fyp'
+    | '/inbox'
+    | '/onboarding'
     | '/profile'
+    | '/saved'
     | '/search'
     | '/agency/$slug'
+    | '/collection/$id'
+    | '/inbox/$userId'
     | '/property/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/auth'
     | '/fyp'
+    | '/inbox'
+    | '/onboarding'
     | '/profile'
+    | '/saved'
     | '/search'
     | '/agency/$slug'
+    | '/collection/$id'
+    | '/inbox/$userId'
     | '/property/$id'
   id:
     | '__root__'
     | '/'
     | '/auth'
     | '/fyp'
+    | '/inbox'
+    | '/onboarding'
     | '/profile'
+    | '/saved'
     | '/search'
     | '/agency/$slug'
+    | '/collection/$id'
+    | '/inbox/$userId'
     | '/property/$id'
   fileRoutesById: FileRoutesById
 }
@@ -115,9 +175,13 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthRoute: typeof AuthRoute
   FypRoute: typeof FypRoute
+  InboxRoute: typeof InboxRouteWithChildren
+  OnboardingRoute: typeof OnboardingRoute
   ProfileRoute: typeof ProfileRoute
+  SavedRoute: typeof SavedRoute
   SearchRoute: typeof SearchRoute
   AgencySlugRoute: typeof AgencySlugRoute
+  CollectionIdRoute: typeof CollectionIdRoute
   PropertyIdRoute: typeof PropertyIdRoute
 }
 
@@ -130,11 +194,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SearchRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/saved': {
+      id: '/saved'
+      path: '/saved'
+      fullPath: '/saved'
+      preLoaderRoute: typeof SavedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/profile': {
       id: '/profile'
       path: '/profile'
       fullPath: '/profile'
       preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/onboarding': {
+      id: '/onboarding'
+      path: '/onboarding'
+      fullPath: '/onboarding'
+      preLoaderRoute: typeof OnboardingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inbox': {
+      id: '/inbox'
+      path: '/inbox'
+      fullPath: '/inbox'
+      preLoaderRoute: typeof InboxRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/fyp': {
@@ -165,6 +250,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PropertyIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/inbox/$userId': {
+      id: '/inbox/$userId'
+      path: '/$userId'
+      fullPath: '/inbox/$userId'
+      preLoaderRoute: typeof InboxUserIdRouteImport
+      parentRoute: typeof InboxRoute
+    }
+    '/collection/$id': {
+      id: '/collection/$id'
+      path: '/collection/$id'
+      fullPath: '/collection/$id'
+      preLoaderRoute: typeof CollectionIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/agency/$slug': {
       id: '/agency/$slug'
       path: '/agency/$slug'
@@ -175,15 +274,39 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface InboxRouteChildren {
+  InboxUserIdRoute: typeof InboxUserIdRoute
+}
+
+const InboxRouteChildren: InboxRouteChildren = {
+  InboxUserIdRoute: InboxUserIdRoute,
+}
+
+const InboxRouteWithChildren = InboxRoute._addFileChildren(InboxRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthRoute: AuthRoute,
   FypRoute: FypRoute,
+  InboxRoute: InboxRouteWithChildren,
+  OnboardingRoute: OnboardingRoute,
   ProfileRoute: ProfileRoute,
+  SavedRoute: SavedRoute,
   SearchRoute: SearchRoute,
   AgencySlugRoute: AgencySlugRoute,
+  CollectionIdRoute: CollectionIdRoute,
   PropertyIdRoute: PropertyIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
