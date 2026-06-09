@@ -14,6 +14,114 @@ export type Database = {
   }
   public: {
     Tables: {
+      collections: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          is_public: boolean
+          name: string
+          owner_id: string
+          slug: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_public?: boolean
+          name: string
+          owner_id: string
+          slug: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_public?: boolean
+          name?: string
+          owner_id?: string
+          slug?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      direct_messages: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          listing_id: string | null
+          read_at: string | null
+          recipient_id: string
+          sender_id: string
+        }
+        Insert: {
+          body: string
+          created_at?: string
+          id?: string
+          listing_id?: string | null
+          read_at?: string | null
+          recipient_id: string
+          sender_id: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          listing_id?: string | null
+          read_at?: string | null
+          recipient_id?: string
+          sender_id?: string
+        }
+        Relationships: []
+      }
+      follows: {
+        Row: {
+          created_at: string
+          followee_id: string
+          follower_id: string
+        }
+        Insert: {
+          created_at?: string
+          followee_id: string
+          follower_id: string
+        }
+        Update: {
+          created_at?: string
+          followee_id?: string
+          follower_id?: string
+        }
+        Relationships: []
+      }
+      listing_comments: {
+        Row: {
+          author_id: string
+          body: string
+          created_at: string
+          id: string
+          listing_id: string
+          updated_at: string
+        }
+        Insert: {
+          author_id: string
+          body: string
+          created_at?: string
+          id?: string
+          listing_id: string
+          updated_at?: string
+        }
+        Update: {
+          author_id?: string
+          body?: string
+          created_at?: string
+          id?: string
+          listing_id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       listings: {
         Row: {
           cover_url: string | null
@@ -75,6 +183,8 @@ export type Database = {
           id: string
           interests: string[]
           location: string | null
+          onboarded_at: string | null
+          role: string | null
           updated_at: string
           username: string | null
           website: string | null
@@ -91,6 +201,8 @@ export type Database = {
           id: string
           interests?: string[]
           location?: string | null
+          onboarded_at?: string | null
+          role?: string | null
           updated_at?: string
           username?: string | null
           website?: string | null
@@ -107,11 +219,48 @@ export type Database = {
           id?: string
           interests?: string[]
           location?: string | null
+          onboarded_at?: string | null
+          role?: string | null
           updated_at?: string
           username?: string | null
           website?: string | null
         }
         Relationships: []
+      }
+      saved_listings: {
+        Row: {
+          collection_id: string | null
+          created_at: string
+          id: string
+          listing_id: string
+          note: string | null
+          user_id: string
+        }
+        Insert: {
+          collection_id?: string | null
+          created_at?: string
+          id?: string
+          listing_id: string
+          note?: string | null
+          user_id: string
+        }
+        Update: {
+          collection_id?: string | null
+          created_at?: string
+          id?: string
+          listing_id?: string
+          note?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "saved_listings_collection_id_fkey"
+            columns: ["collection_id"]
+            isOneToOne: false
+            referencedRelation: "collections"
+            referencedColumns: ["id"]
+          },
+        ]
       }
     }
     Views: {
