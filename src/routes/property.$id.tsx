@@ -3,12 +3,14 @@ import { useState, useMemo } from "react";
 import { TopNav } from "@/components/TopNav";
 import { PropertyGallery } from "@/components/PropertyGallery";
 import { ContactAgencyDialog } from "@/components/ContactAgencyDialog";
+import { SaveButton } from "@/components/SaveButton";
+import { CommentThread } from "@/components/CommentThread";
 import {
   getProperty, similarProperties, propertyGallery, DEMO_VIDEO_URL,
   type Amenity,
 } from "@/lib/properties";
 import {
-  ArrowLeft, MapPin, Sparkles, TrendingUp, MessageCircle, Phone, Mail, Star, Heart, Share2,
+  ArrowLeft, MapPin, Sparkles, TrendingUp, MessageCircle, Phone, Mail, Star, Share2,
   Shield, Footprints, Building2, Bed, Bath, Ruler, Tag, ShoppingBag, GraduationCap,
   HeartPulse, Dumbbell, Bus, Trees, UtensilsCrossed, Landmark, BadgeCheck,
 } from "lucide-react";
@@ -112,7 +114,7 @@ function PropertyPage() {
               <div className="text-xs text-muted-foreground">Est. rent ${p.monthlyRentUSD.toLocaleString()}/mo</div>
             )}
             <div className="flex gap-2 mt-1">
-              <button className="size-10 grid place-items-center rounded-full glass hover:bg-white/5"><Heart className="size-4" /></button>
+              <SaveButton listingId={p.id} />
               <button className="size-10 grid place-items-center rounded-full glass hover:bg-white/5"><Share2 className="size-4" /></button>
               <button className="h-10 px-4 rounded-full bg-[image:var(--gradient-indigo)] text-primary-foreground text-sm font-medium shadow-glow">Schedule tour</button>
             </div>
@@ -396,6 +398,11 @@ function PropertyPage() {
               </Link>
             ))}
           </div>
+        </section>
+
+        {/* Comments */}
+        <section className="mt-10">
+          <CommentThread listingId={p.id} />
         </section>
       </main>
     </div>
