@@ -22,11 +22,19 @@ export function CommentThread({ listingId }: { listingId: string }) {
   async function load() {
     const { data } = await supabase
       .from("listing_comments")
-      .select("id, author_id, body, created_at, author:profiles!listing_comments_author_id_fkey(full_name, avatar_url)")
+      .select("id, author_id, body, created_at")
       .eq("listing_id", listingId)
       .order("created_at", { ascending: false })
       .limit(50);
-    setComments((data as any) ?? []);
+    const rows = (data as Comment[]) ?? [];
+    const ids = Array.from(new Set(rows.map((r) => r.author_id)));
+    if (ids.length) {
+      const { data: profs } = await supabase.from("profiles")
+        .select("id, full_name, avatar_url").in("id", ids);
+      const map = new Map((profs ?? []).map((p: any) => [p.id, p]));
+      rows.forEach((r) => { r.author = map.get(r.author_id) as any; });
+    }
+    setComments(rows);
   }
 
   useEffect(() => { load(); }, [listingId]);
