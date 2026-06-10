@@ -117,7 +117,13 @@ function PropertyPage() {
             <div className="flex gap-2 mt-1">
               <SaveButton listingId={p.id} />
               <button className="size-10 grid place-items-center rounded-full glass hover:bg-white/5"><Share2 className="size-4" /></button>
-              <button className="h-10 px-4 rounded-full bg-[image:var(--gradient-indigo)] text-primary-foreground text-sm font-medium shadow-glow">Schedule tour</button>
+              <ScheduleTourDialog
+                listingId={p.id}
+                propertyTitle={p.title}
+                trigger={
+                  <button className="h-10 px-4 rounded-full bg-[image:var(--gradient-indigo)] text-primary-foreground text-sm font-medium shadow-glow">Schedule tour</button>
+                }
+              />
             </div>
           </div>
         </section>
