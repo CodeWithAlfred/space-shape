@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as ViewingsRouteImport } from './routes/viewings'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as SavedRouteImport } from './routes/saved'
 import { Route as ProfileRouteImport } from './routes/profile'
@@ -22,6 +23,11 @@ import { Route as InboxUserIdRouteImport } from './routes/inbox.$userId'
 import { Route as CollectionIdRouteImport } from './routes/collection.$id'
 import { Route as AgencySlugRouteImport } from './routes/agency.$slug'
 
+const ViewingsRoute = ViewingsRouteImport.update({
+  id: '/viewings',
+  path: '/viewings',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SearchRoute = SearchRouteImport.update({
   id: '/search',
   path: '/search',
@@ -92,6 +98,7 @@ export interface FileRoutesByFullPath {
   '/profile': typeof ProfileRoute
   '/saved': typeof SavedRoute
   '/search': typeof SearchRoute
+  '/viewings': typeof ViewingsRoute
   '/agency/$slug': typeof AgencySlugRoute
   '/collection/$id': typeof CollectionIdRoute
   '/inbox/$userId': typeof InboxUserIdRoute
@@ -106,6 +113,7 @@ export interface FileRoutesByTo {
   '/profile': typeof ProfileRoute
   '/saved': typeof SavedRoute
   '/search': typeof SearchRoute
+  '/viewings': typeof ViewingsRoute
   '/agency/$slug': typeof AgencySlugRoute
   '/collection/$id': typeof CollectionIdRoute
   '/inbox/$userId': typeof InboxUserIdRoute
@@ -121,6 +129,7 @@ export interface FileRoutesById {
   '/profile': typeof ProfileRoute
   '/saved': typeof SavedRoute
   '/search': typeof SearchRoute
+  '/viewings': typeof ViewingsRoute
   '/agency/$slug': typeof AgencySlugRoute
   '/collection/$id': typeof CollectionIdRoute
   '/inbox/$userId': typeof InboxUserIdRoute
@@ -137,6 +146,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/saved'
     | '/search'
+    | '/viewings'
     | '/agency/$slug'
     | '/collection/$id'
     | '/inbox/$userId'
@@ -151,6 +161,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/saved'
     | '/search'
+    | '/viewings'
     | '/agency/$slug'
     | '/collection/$id'
     | '/inbox/$userId'
@@ -165,6 +176,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/saved'
     | '/search'
+    | '/viewings'
     | '/agency/$slug'
     | '/collection/$id'
     | '/inbox/$userId'
@@ -180,6 +192,7 @@ export interface RootRouteChildren {
   ProfileRoute: typeof ProfileRoute
   SavedRoute: typeof SavedRoute
   SearchRoute: typeof SearchRoute
+  ViewingsRoute: typeof ViewingsRoute
   AgencySlugRoute: typeof AgencySlugRoute
   CollectionIdRoute: typeof CollectionIdRoute
   PropertyIdRoute: typeof PropertyIdRoute
@@ -187,6 +200,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/viewings': {
+      id: '/viewings'
+      path: '/viewings'
+      fullPath: '/viewings'
+      preLoaderRoute: typeof ViewingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/search': {
       id: '/search'
       path: '/search'
@@ -293,6 +313,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProfileRoute: ProfileRoute,
   SavedRoute: SavedRoute,
   SearchRoute: SearchRoute,
+  ViewingsRoute: ViewingsRoute,
   AgencySlugRoute: AgencySlugRoute,
   CollectionIdRoute: CollectionIdRoute,
   PropertyIdRoute: PropertyIdRoute,
@@ -300,3 +321,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
