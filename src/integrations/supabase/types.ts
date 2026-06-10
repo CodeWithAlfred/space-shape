@@ -47,6 +47,45 @@ export type Database = {
         }
         Relationships: []
       }
+      contact_requests: {
+        Row: {
+          agent_email: string | null
+          agent_name: string | null
+          agent_slug: string | null
+          body: string
+          created_at: string
+          id: string
+          listing_id: string
+          property_title: string | null
+          requester_id: string
+          status: string
+        }
+        Insert: {
+          agent_email?: string | null
+          agent_name?: string | null
+          agent_slug?: string | null
+          body: string
+          created_at?: string
+          id?: string
+          listing_id: string
+          property_title?: string | null
+          requester_id: string
+          status?: string
+        }
+        Update: {
+          agent_email?: string | null
+          agent_name?: string | null
+          agent_slug?: string | null
+          body?: string
+          created_at?: string
+          id?: string
+          listing_id?: string
+          property_title?: string | null
+          requester_id?: string
+          status?: string
+        }
+        Relationships: []
+      }
       direct_messages: {
         Row: {
           body: string
@@ -261,6 +300,45 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      viewings: {
+        Row: {
+          created_at: string
+          id: string
+          listing_id: string
+          mode: string
+          notes: string | null
+          owner_id: string | null
+          requester_id: string
+          scheduled_at: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          listing_id: string
+          mode?: string
+          notes?: string | null
+          owner_id?: string | null
+          requester_id: string
+          scheduled_at: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          listing_id?: string
+          mode?: string
+          notes?: string | null
+          owner_id?: string | null
+          requester_id?: string
+          scheduled_at?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
       }
     }
     Views: {

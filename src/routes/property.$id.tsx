@@ -3,6 +3,7 @@ import { useState, useMemo } from "react";
 import { TopNav } from "@/components/TopNav";
 import { PropertyGallery } from "@/components/PropertyGallery";
 import { ContactAgencyDialog } from "@/components/ContactAgencyDialog";
+import { ScheduleTourDialog } from "@/components/ScheduleTourDialog";
 import { SaveButton } from "@/components/SaveButton";
 import { CommentThread } from "@/components/CommentThread";
 import {
@@ -116,7 +117,13 @@ function PropertyPage() {
             <div className="flex gap-2 mt-1">
               <SaveButton listingId={p.id} />
               <button className="size-10 grid place-items-center rounded-full glass hover:bg-white/5"><Share2 className="size-4" /></button>
-              <button className="h-10 px-4 rounded-full bg-[image:var(--gradient-indigo)] text-primary-foreground text-sm font-medium shadow-glow">Schedule tour</button>
+              <ScheduleTourDialog
+                listingId={p.id}
+                propertyTitle={p.title}
+                trigger={
+                  <button className="h-10 px-4 rounded-full bg-[image:var(--gradient-indigo)] text-primary-foreground text-sm font-medium shadow-glow">Schedule tour</button>
+                }
+              />
             </div>
           </div>
         </section>
@@ -143,6 +150,7 @@ function PropertyPage() {
             <ContactAgencyDialog
               agent={p.agent}
               propertyTitle={p.title}
+              propertyId={p.id}
               trigger={
                 <button className="h-9 px-3 rounded-full bg-[image:var(--gradient-indigo)] text-primary-foreground text-sm inline-flex items-center gap-2 shadow-glow">
                   <MessageCircle className="size-4" /> Contact agency
@@ -323,6 +331,7 @@ function PropertyPage() {
                     <ContactAgencyDialog
                       agent={p.agent}
                       propertyTitle={p.title}
+                      propertyId={p.id}
                       trigger={
                         <button className="h-10 px-4 rounded-full bg-[image:var(--gradient-indigo)] text-primary-foreground text-sm inline-flex items-center gap-2 shadow-glow"><MessageCircle className="size-4" /> Message</button>
                       }
