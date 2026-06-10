@@ -1,11 +1,12 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Bell, Sparkles, LogOut, User as UserIcon, Bookmark, Inbox, Search, Home } from "lucide-react";
+import { Bell, Sparkles, LogOut, User as UserIcon, Bookmark, Inbox, Search, Home, Calendar } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 
 const items = [
   { to: "/fyp", label: "Feed", icon: Home },
   { to: "/search", label: "Search", icon: Search },
   { to: "/saved", label: "Saved", icon: Bookmark },
+  { to: "/viewings", label: "Tours", icon: Calendar },
   { to: "/inbox", label: "Inbox", icon: Inbox },
 ] as const;
 
