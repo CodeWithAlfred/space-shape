@@ -331,6 +331,7 @@ function PropertyPage() {
                     <ContactAgencyDialog
                       agent={p.agent}
                       propertyTitle={p.title}
+                      propertyId={p.id}
                       trigger={
                         <button className="h-10 px-4 rounded-full bg-[image:var(--gradient-indigo)] text-primary-foreground text-sm inline-flex items-center gap-2 shadow-glow"><MessageCircle className="size-4" /> Message</button>
                       }
