@@ -3,6 +3,7 @@ import { useState, useMemo } from "react";
 import { TopNav } from "@/components/TopNav";
 import { PropertyGallery } from "@/components/PropertyGallery";
 import { ContactAgencyDialog } from "@/components/ContactAgencyDialog";
+import { ScheduleTourDialog } from "@/components/ScheduleTourDialog";
 import { SaveButton } from "@/components/SaveButton";
 import { CommentThread } from "@/components/CommentThread";
 import {
