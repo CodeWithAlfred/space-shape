@@ -116,7 +116,7 @@ function Onboarding() {
                     className={`px-3.5 h-9 rounded-full text-sm border transition ${
                       active
                         ? "bg-[image:var(--gradient-indigo)] text-primary-foreground border-transparent shadow-glow"
-                        : "border-border text-muted-foreground hover:text-foreground hover:bg-white/5"
+                        : "border-border text-muted-foreground hover:text-foreground hover:bg-secondary"
                     }`}
                   >
                     {tag}

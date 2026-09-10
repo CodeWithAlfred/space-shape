@@ -35,7 +35,7 @@ export function TopNav() {
                 className={`px-3 py-1.5 rounded-full text-sm transition inline-flex items-center gap-1.5 ${
                   active
                     ? "bg-primary/15 text-foreground"
-                    : "text-muted-foreground hover:text-foreground hover:bg-white/5"
+                    : "text-muted-foreground hover:text-foreground hover:bg-secondary"
                 }`}
               >
                 <Icon className="size-3.5" />
@@ -46,7 +46,7 @@ export function TopNav() {
         </nav>
 
         <div className="ml-auto flex items-center gap-3">
-          <button className="relative size-9 grid place-items-center rounded-full glass hover:bg-white/5 transition">
+          <button className="relative size-9 grid place-items-center rounded-full glass hover:bg-secondary transition">
             <Bell className="size-4" />
             <span className="absolute top-2 right-2 size-1.5 rounded-full bg-primary"></span>
           </button>
@@ -54,14 +54,14 @@ export function TopNav() {
             <>
               <Link
                 to="/profile"
-                className="hidden sm:flex items-center gap-2 h-9 px-3 rounded-full glass text-sm hover:bg-white/5 transition"
+                className="hidden sm:flex items-center gap-2 h-9 px-3 rounded-full glass text-sm hover:bg-secondary transition"
               >
                 <UserIcon className="size-4 text-muted-foreground" />
                 <span className="max-w-[140px] truncate">{user.email}</span>
               </Link>
               <button
                 onClick={() => signOut()}
-                className="size-9 grid place-items-center rounded-full glass hover:bg-white/5 transition"
+                className="size-9 grid place-items-center rounded-full glass hover:bg-secondary transition"
                 aria-label="Sign out"
               >
                 <LogOut className="size-4" />

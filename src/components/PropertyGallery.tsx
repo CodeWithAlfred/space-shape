@@ -47,15 +47,15 @@ export function PropertyGallery({ images, videoUrl }: { images: string[]; videoU
         <div className="fixed inset-0 z-[100] bg-background/95 backdrop-blur-sm grid place-items-center p-4 animate-in fade-in">
           <button
             onClick={() => setOpen(false)}
-            className="absolute top-4 right-4 size-10 grid place-items-center rounded-full glass hover:bg-white/10 z-10"
+            className="absolute top-4 right-4 size-10 grid place-items-center rounded-full glass hover:bg-secondary z-10"
             aria-label="Close"
           >
             <X className="size-5" />
           </button>
-          <button onClick={prev} className="absolute left-4 top-1/2 -translate-y-1/2 size-12 grid place-items-center rounded-full glass hover:bg-white/10">
+          <button onClick={prev} className="absolute left-4 top-1/2 -translate-y-1/2 size-12 grid place-items-center rounded-full glass hover:bg-secondary">
             <ChevronLeft className="size-6" />
           </button>
-          <button onClick={next} className="absolute right-4 top-1/2 -translate-y-1/2 size-12 grid place-items-center rounded-full glass hover:bg-white/10">
+          <button onClick={next} className="absolute right-4 top-1/2 -translate-y-1/2 size-12 grid place-items-center rounded-full glass hover:bg-secondary">
             <ChevronRight className="size-6" />
           </button>
           <div className="w-full max-w-5xl aspect-video grid place-items-center">

@@ -40,7 +40,7 @@ function SearchPage() {
                 className="w-full h-12 pl-11 pr-4 rounded-full bg-surface border border-border focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none text-sm"
               />
             </div>
-            <button className="h-12 px-4 rounded-full glass flex items-center gap-2 text-sm hover:bg-white/5">
+            <button className="h-12 px-4 rounded-full glass flex items-center gap-2 text-sm hover:bg-secondary">
               <SlidersHorizontal className="size-4" /> Filters
             </button>
           </div>

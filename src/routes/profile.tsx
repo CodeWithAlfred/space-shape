@@ -202,7 +202,7 @@ function ProfilePage() {
                   update("interests", Array.from(new Set([...profile.interests, newInterest.trim()])));
                   setNewInterest("");
                 }}
-                className="px-4 h-10 rounded-xl glass hover:bg-white/5 transition inline-flex items-center gap-1 text-sm"
+                className="px-4 h-10 rounded-xl glass hover:bg-secondary transition inline-flex items-center gap-1 text-sm"
               >
                 <Plus className="size-4" /> Add
               </button>
@@ -237,7 +237,7 @@ function ProfilePage() {
             </div>
             <Link
               to="/search"
-              className="text-sm px-3 h-9 inline-flex items-center rounded-full glass hover:bg-white/5"
+              className="text-sm px-3 h-9 inline-flex items-center rounded-full glass hover:bg-secondary"
             >
               Browse market
             </Link>

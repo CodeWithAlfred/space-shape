@@ -63,7 +63,7 @@ export function SaveButton({ listingId, compact = false }: { listingId: string; 
   return (
     <button
       onClick={toggle}
-      className="inline-flex items-center gap-2 h-10 px-4 rounded-full glass hover:bg-white/5 transition text-sm"
+      className="inline-flex items-center gap-2 h-10 px-4 rounded-full glass hover:bg-secondary transition text-sm"
     >
       {loading ? <Loader2 className="size-4 animate-spin" /> :
         saved ? <BookmarkCheck className="size-4 text-primary" /> : <Bookmark className="size-4" />}

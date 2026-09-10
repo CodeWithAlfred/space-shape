@@ -41,7 +41,7 @@ export function FollowButton({ followeeId }: { followeeId: string }) {
       onClick={toggle}
       className={`inline-flex items-center gap-2 h-10 px-4 rounded-full text-sm font-medium transition ${
         following
-          ? "glass hover:bg-white/5"
+          ? "glass hover:bg-secondary"
           : "bg-[image:var(--gradient-indigo)] text-primary-foreground shadow-glow"
       }`}
     >

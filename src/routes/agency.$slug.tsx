@@ -18,7 +18,7 @@ export const Route = createFileRoute("/agency/$slug")({
       ],
     };
   },
-  loader: ({ params }) => {
+  loader: ({ params }): { agent: Property["agent"]; listings: Property[] } => {
     const a = getAgentBySlug(params.slug);
     if (!a) throw notFound();
     return { agent: a, listings: propertiesByAgentSlug(params.slug) };
