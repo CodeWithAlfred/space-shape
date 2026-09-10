@@ -87,7 +87,7 @@ function InboxPage() {
                 key={otherId}
                 to="/inbox/$userId"
                 params={{ userId: otherId }}
-                className="flex items-center gap-3 p-4 hover:bg-white/5 transition"
+                className="flex items-center gap-3 p-4 hover:bg-secondary transition"
               >
                 <div className="size-11 rounded-full bg-[image:var(--gradient-indigo)] grid place-items-center text-primary-foreground font-semibold overflow-hidden">
                   {p?.avatar_url ? <img src={p.avatar_url} alt="" className="size-full object-cover" /> :

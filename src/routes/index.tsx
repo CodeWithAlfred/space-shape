@@ -61,7 +61,7 @@ function Dashboard() {
               <Link to="/fyp" className="inline-flex items-center gap-2 px-5 h-11 rounded-full bg-[image:var(--gradient-indigo)] text-primary-foreground font-medium shadow-glow hover:opacity-95 transition">
                 Explore For You <ArrowUpRight className="size-4" />
               </Link>
-              <Link to="/search" className="inline-flex items-center gap-2 px-5 h-11 rounded-full glass hover:bg-white/5 transition">
+              <Link to="/search" className="inline-flex items-center gap-2 px-5 h-11 rounded-full glass hover:bg-secondary transition">
                 Open search
               </Link>
             </div>

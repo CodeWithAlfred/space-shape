@@ -73,7 +73,7 @@ function Thread() {
     <div className="min-h-screen flex flex-col">
       <TopNav />
       <div className="px-6 py-4 border-b border-border/60 flex items-center gap-3">
-        <Link to="/inbox" className="size-9 grid place-items-center rounded-full glass hover:bg-white/5">
+        <Link to="/inbox" className="size-9 grid place-items-center rounded-full glass hover:bg-secondary">
           <ArrowLeft className="size-4" />
         </Link>
         <div className="size-10 rounded-full bg-[image:var(--gradient-indigo)] grid place-items-center text-primary-foreground font-semibold overflow-hidden">

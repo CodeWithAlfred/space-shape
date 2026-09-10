@@ -90,7 +90,7 @@ function ViewingsPage() {
                   {v.notes && <p className="text-xs text-muted-foreground mt-1 line-clamp-1">{v.notes}</p>}
                 </div>
                 {!past && (
-                  <button onClick={() => cancel(v.id)} className="size-9 grid place-items-center rounded-full glass hover:bg-white/5" title="Cancel">
+                  <button onClick={() => cancel(v.id)} className="size-9 grid place-items-center rounded-full glass hover:bg-secondary" title="Cancel">
                     <X className="size-4" />
                   </button>
                 )}

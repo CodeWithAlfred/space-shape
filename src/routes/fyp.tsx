@@ -81,7 +81,7 @@ function FYP() {
                 className={`shrink-0 px-3.5 py-1.5 rounded-full text-sm border transition ${
                   active === c
                     ? "bg-[image:var(--gradient-indigo)] text-primary-foreground border-transparent shadow-glow"
-                    : "border-border text-muted-foreground hover:text-foreground hover:bg-white/5"
+                    : "border-border text-muted-foreground hover:text-foreground hover:bg-secondary"
                 }`}
               >
                 {c}

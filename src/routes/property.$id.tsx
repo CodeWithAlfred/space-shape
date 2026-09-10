@@ -28,7 +28,7 @@ export const Route = createFileRoute("/property/$id")({
       ],
     };
   },
-  loader: ({ params }) => {
+  loader: ({ params }): Property => {
     const p = getProperty(params.id);
     if (!p) throw notFound();
     return p;
@@ -116,7 +116,7 @@ function PropertyPage() {
             )}
             <div className="flex gap-2 mt-1">
               <SaveButton listingId={p.id} />
-              <button className="size-10 grid place-items-center rounded-full glass hover:bg-white/5"><Share2 className="size-4" /></button>
+              <button className="size-10 grid place-items-center rounded-full glass hover:bg-secondary"><Share2 className="size-4" /></button>
               <ScheduleTourDialog
                 listingId={p.id}
                 propertyTitle={p.title}
