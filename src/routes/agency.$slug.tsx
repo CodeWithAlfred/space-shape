@@ -35,7 +35,9 @@ export const Route = createFileRoute("/agency/$slug")({
 });
 
 function AgencyPage() {
-  const { agent, listings } = Route.useLoaderData();
+  const data = Route.useLoaderData();
+  if (!data) return null;
+  const { agent, listings } = data;
 
   return (
     <div className="min-h-screen">
