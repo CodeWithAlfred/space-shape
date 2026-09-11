@@ -53,7 +53,8 @@ const amenityIcon: Record<Amenity["category"], React.ComponentType<{ className?:
 };
 
 function PropertyPage() {
-  const p = Route.useLoaderData();
+  const { id } = Route.useParams();
+  const p = getProperty(id);
   if (!p) return null;
   const [tab, setTab] = useState<Tab>("Overview");
   const suggestions = useMemo(() => similarProperties(p, 6), [p]);
