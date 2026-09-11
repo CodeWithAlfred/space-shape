@@ -8,7 +8,7 @@ import { SaveButton } from "@/components/SaveButton";
 import { CommentThread } from "@/components/CommentThread";
 import {
   getProperty, similarProperties, propertyGallery, DEMO_VIDEO_URL,
-  type Amenity,
+  type Amenity, type Property,
 } from "@/lib/properties";
 import {
   ArrowLeft, MapPin, Sparkles, TrendingUp, MessageCircle, Phone, Mail, Star, Share2,
@@ -53,7 +53,9 @@ const amenityIcon: Record<Amenity["category"], React.ComponentType<{ className?:
 };
 
 function PropertyPage() {
-  const p = Route.useLoaderData();
+  const { id } = Route.useParams();
+  const p = getProperty(id);
+  if (!p) return null;
   const [tab, setTab] = useState<Tab>("Overview");
   const suggestions = useMemo(() => similarProperties(p, 6), [p]);
   const priceRange = useMemo(() => {
