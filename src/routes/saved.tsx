@@ -6,6 +6,8 @@ import { TopNav } from "@/components/TopNav";
 import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
 import { getProperty } from "@/lib/properties";
+import { StatePanel } from "@/components/StatePanel";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/saved")({
   head: () => ({ meta: [{ title: "Saved — SpaCfy" }] }),
@@ -131,18 +133,27 @@ function SavedPage() {
             );
           })}
           {collections.length === 0 && (
-            <div className="rounded-2xl border border-dashed border-border p-8 text-sm text-muted-foreground text-center col-span-full">
-              No collections yet. Create one to start organizing.
-            </div>
+            <StatePanel
+              compact
+              className="col-span-full"
+              icon={FolderPlus}
+              title="Create your first collection"
+              description="Group saved properties into boards for homes, rentals, or investment ideas."
+              actions={<Button onClick={() => setCreating(true)}>New collection</Button>}
+            />
           )}
         </section>
 
         <section>
           <h2 className="text-xl font-display font-semibold mb-4">Unfiled saves ({unfiled.length})</h2>
           {unfiled.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-border p-8 text-sm text-muted-foreground text-center">
-              Tap the bookmark icon on any property to save it.
-            </div>
+            <StatePanel
+              compact
+              icon={Bookmark}
+              title="No unfiled properties"
+              description="Save a property from the feed, and it will appear here until you add it to a collection."
+              actions={<Button asChild variant="outline"><Link to="/fyp">Browse properties</Link></Button>}
+            />
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
               {unfiled.map((s) => {

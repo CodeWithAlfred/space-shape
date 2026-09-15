@@ -5,6 +5,8 @@ import { Briefcase, Building2, Globe, MapPin, Plus, Sparkles, X } from "lucide-r
 import { TopNav } from "@/components/TopNav";
 import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
+import { StatePanel } from "@/components/StatePanel";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/profile")({
   head: () => ({ meta: [{ title: "Your profile — SpaCfy" }] }),

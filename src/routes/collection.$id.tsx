@@ -1,10 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Globe, Lock, Share2 } from "lucide-react";
+import { FolderOpen, Globe, Lock, Share2 } from "lucide-react";
 import { toast } from "sonner";
 import { TopNav } from "@/components/TopNav";
 import { supabase } from "@/integrations/supabase/client";
 import { getProperty } from "@/lib/properties";
+import { StatePanel } from "@/components/StatePanel";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/collection/$id")({
   head: () => ({ meta: [{ title: "Collection — SpaCfy" }] }),
@@ -37,10 +39,22 @@ function CollectionPage() {
   }
 
   if (loading) return (
-    <div className="min-h-screen"><TopNav /><div className="px-6 py-10 text-muted-foreground">Loading…</div></div>
+    <div className="min-h-screen"><TopNav /><main className="px-6 py-10"><div className="mx-auto h-48 max-w-3xl animate-pulse rounded-lg bg-muted" /></main></div>
   );
   if (!col) return (
-    <div className="min-h-screen"><TopNav /><div className="px-6 py-10 text-muted-foreground">Collection not found.</div></div>
+    <div className="min-h-screen">
+      <TopNav />
+      <main className="grid min-h-[calc(100vh-5rem)] place-items-center px-5 py-12">
+        <StatePanel
+          className="w-full max-w-xl"
+          icon={FolderOpen}
+          eyebrow="Collection unavailable"
+          title="We couldn't open this collection"
+          description="It may be private, deleted, or shared with an outdated link. Return to your saved properties to continue."
+          actions={<Button asChild><Link to="/saved">View saved properties</Link></Button>}
+        />
+      </main>
+    </div>
   );
 
   return (
@@ -79,9 +93,14 @@ function CollectionPage() {
             );
           })}
           {listingIds.length === 0 && (
-            <div className="col-span-full rounded-2xl border border-dashed border-border p-8 text-sm text-muted-foreground text-center">
-              No properties in this collection yet.
-            </div>
+            <StatePanel
+              compact
+              className="col-span-full"
+              icon={FolderOpen}
+              title="This collection is empty"
+              description="Save properties you like, then add them here to keep your search organized."
+              actions={<Button asChild variant="outline"><Link to="/fyp">Browse properties</Link></Button>}
+            />
           )}
         </div>
       </main>
