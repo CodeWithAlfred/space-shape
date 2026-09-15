@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { TopNav } from "@/components/TopNav";
 import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
+import { StatePanel } from "@/components/StatePanel";
 
 export const Route = createFileRoute("/inbox/$userId")({
   head: () => ({ meta: [{ title: "Conversation — SpaCfy" }] }),
@@ -88,7 +89,12 @@ function Thread() {
 
       <main className="flex-1 overflow-y-auto px-6 py-6 max-w-3xl w-full mx-auto space-y-3">
         {messages.length === 0 && (
-          <p className="text-center text-sm text-muted-foreground py-12">Say hi to start the conversation.</p>
+          <StatePanel
+            compact
+            icon={Send}
+            title="Start the conversation"
+            description="Ask about availability, pricing, amenities, or arrange a viewing."
+          />
         )}
         {messages.map((m) => {
           const mine = m.sender_id === user.id;

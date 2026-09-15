@@ -4,6 +4,8 @@ import { Inbox as InboxIcon, MessageSquare } from "lucide-react";
 import { TopNav } from "@/components/TopNav";
 import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
+import { StatePanel } from "@/components/StatePanel";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/inbox")({
   head: () => ({ meta: [{ title: "Inbox — SpaCfy" }] }),
@@ -72,12 +74,15 @@ function InboxPage() {
         <h1 className="mt-1 text-3xl md:text-4xl font-display font-semibold">Inbox</h1>
         <p className="text-sm text-muted-foreground mt-1">Direct conversations with agents and other members.</p>
 
-        <div className="mt-6 rounded-2xl border border-border/60 bg-[image:var(--gradient-card)] divide-y divide-border/40">
+        <div className="mt-6 rounded-lg border border-border/60 bg-[image:var(--gradient-card)] divide-y divide-border/40">
           {threads.length === 0 && (
-            <div className="p-10 text-center text-sm text-muted-foreground flex flex-col items-center gap-2">
-              <MessageSquare className="size-6 text-muted-foreground/60" />
-              No conversations yet. Reach out from any agent's profile or a property page.
-            </div>
+            <StatePanel
+              className="border-0 shadow-none"
+              icon={MessageSquare}
+              title="Your inbox is ready"
+              description="Contact an agent from any property page and your conversation will appear here."
+              actions={<Button asChild><Link to="/fyp">Browse properties</Link></Button>}
+            />
           )}
           {threads.map(([otherId, last]) => {
             const p = profiles[otherId];

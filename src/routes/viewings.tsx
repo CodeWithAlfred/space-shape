@@ -6,6 +6,8 @@ import { TopNav } from "@/components/TopNav";
 import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
 import { getProperty } from "@/lib/properties";
+import { StatePanel } from "@/components/StatePanel";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/viewings")({
   head: () => ({ meta: [{ title: "Your tours — SpaCfy" }] }),
@@ -57,9 +59,12 @@ function ViewingsPage() {
 
         <div className="mt-6 space-y-3">
           {items.length === 0 && (
-            <div className="rounded-2xl border border-border/60 bg-[image:var(--gradient-card)] p-10 text-center text-sm text-muted-foreground">
-              No tours yet. Browse the feed and tap <span className="text-foreground font-medium">Schedule tour</span> on any property.
-            </div>
+            <StatePanel
+              icon={CalendarIcon}
+              title="No viewings scheduled"
+              description="When a property catches your eye, schedule an in-person or video tour from its page."
+              actions={<Button asChild><Link to="/fyp">Find a property</Link></Button>}
+            />
           )}
           {items.map((v) => {
             const p = getProperty(v.listing_id);

@@ -5,6 +5,8 @@ import { Briefcase, Building2, Globe, MapPin, Plus, Sparkles, X } from "lucide-r
 import { TopNav } from "@/components/TopNav";
 import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
+import { StatePanel } from "@/components/StatePanel";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/profile")({
   head: () => ({ meta: [{ title: "Your profile — SpaCfy" }] }),
@@ -244,9 +246,12 @@ function ProfilePage() {
           </div>
 
           {listings.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-border p-10 text-center text-sm text-muted-foreground">
-              You haven't posted any listings yet.
-            </div>
+            <StatePanel
+              icon={Building2}
+              title="No listings posted yet"
+              description="Your published properties will appear here. In the meantime, explore the market and save ideas."
+              actions={<Button asChild variant="outline"><Link to="/search">Browse the market</Link></Button>}
+            />
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {listings.map((l) => (

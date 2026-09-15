@@ -6,6 +6,8 @@ import { ContactAgencyDialog } from "@/components/ContactAgencyDialog";
 import { ScheduleTourDialog } from "@/components/ScheduleTourDialog";
 import { SaveButton } from "@/components/SaveButton";
 import { CommentThread } from "@/components/CommentThread";
+import { StatePanel } from "@/components/StatePanel";
+import { Button } from "@/components/ui/button";
 import {
   getProperty, similarProperties, propertyGallery, DEMO_VIDEO_URL,
   type Amenity, type Property,
@@ -13,7 +15,7 @@ import {
 import {
   ArrowLeft, MapPin, Sparkles, TrendingUp, MessageCircle, Phone, Mail, Star, Share2,
   Shield, Footprints, Building2, Bed, Bath, Ruler, Tag, ShoppingBag, GraduationCap,
-  HeartPulse, Dumbbell, Bus, Trees, UtensilsCrossed, Landmark, BadgeCheck,
+  HeartPulse, Dumbbell, Bus, Trees, UtensilsCrossed, Landmark, BadgeCheck, Compass,
 } from "lucide-react";
 
 
@@ -34,12 +36,16 @@ export const Route = createFileRoute("/property/$id")({
     return p;
   },
   notFoundComponent: () => (
-    <div className="min-h-screen grid place-items-center">
-      <div className="text-center">
-        <h1 className="text-3xl font-display font-semibold">Property not found</h1>
-        <Link to="/fyp" className="text-primary mt-4 inline-block">Back to feed</Link>
-      </div>
-    </div>
+    <main className="grid min-h-screen place-items-center bg-background px-5 py-12">
+      <StatePanel
+        className="w-full max-w-xl"
+        icon={Compass}
+        eyebrow="Listing unavailable"
+        title="We couldn't find this property"
+        description="It may have been sold, rented, or removed by the agent. Explore current listings to find a similar place."
+        actions={<Button asChild><Link to="/fyp">Explore properties</Link></Button>}
+      />
+    </main>
   ),
   component: PropertyPage,
 });

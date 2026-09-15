@@ -2,10 +2,12 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { TopNav } from "@/components/TopNav";
 import type { Property } from "@/lib/properties";
 import { ContactAgencyDialog } from "@/components/ContactAgencyDialog";
+import { StatePanel } from "@/components/StatePanel";
+import { Button } from "@/components/ui/button";
 import { getAgentBySlug, propertiesByAgentSlug } from "@/lib/properties";
 import {
   ArrowLeft, BadgeCheck, Star, MapPin, Globe, Phone, Mail, Users, Building2,
-  MessageCircle, Share2, UserPlus, Calendar,
+  MessageCircle, Share2, UserPlus, Calendar, Building,
 } from "lucide-react";
 
 export const Route = createFileRoute("/agency/$slug")({
@@ -24,12 +26,16 @@ export const Route = createFileRoute("/agency/$slug")({
     return { agent: a, listings: propertiesByAgentSlug(params.slug) };
   },
   notFoundComponent: () => (
-    <div className="min-h-screen grid place-items-center">
-      <div className="text-center">
-        <h1 className="text-3xl font-display font-semibold">Agency not found</h1>
-        <Link to="/fyp" className="text-primary mt-4 inline-block">Back to feed</Link>
-      </div>
-    </div>
+    <main className="grid min-h-screen place-items-center bg-background px-5 py-12">
+      <StatePanel
+        className="w-full max-w-xl"
+        icon={Building}
+        eyebrow="Profile unavailable"
+        title="We couldn't find this agency"
+        description="This profile may have moved or is no longer active. Browse verified listings from other property professionals."
+        actions={<Button asChild><Link to="/fyp">Browse listings</Link></Button>}
+      />
+    </main>
   ),
   component: AgencyPage,
 });
