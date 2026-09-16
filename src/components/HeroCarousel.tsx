@@ -59,49 +59,47 @@ export function HeroCarousel() {
   }, []);
 
   return (
-    <section className="relative overflow-hidden rounded-3xl border border-border/60 mb-8 min-h-[420px] md:min-h-[520px]">
-      {slides.map((s, i) => (
-        <img
-          key={s.image}
-          src={s.image}
-          alt=""
-          width={1920}
-          height={1088}
-          loading={i === 0 ? "eager" : "lazy"}
-          className={`absolute inset-0 size-full object-cover transition-opacity duration-1000 ${i === index ? "opacity-100" : "opacity-0"}`}
-        />
-      ))}
-      <div className="absolute inset-0" style={{ background: "var(--gradient-media-scrim)" }} />
-
-      <div className="relative px-8 md:px-14 py-14 md:py-20 max-w-2xl">
+    <section className="relative overflow-hidden rounded-3xl border border-border/60 mb-8 h-[50vh] min-h-[360px]">
+      <div
+        className="flex h-full w-full transition-transform duration-1000 ease-in-out"
+        style={{ transform: `translateX(-${index * 100}%)` }}
+      >
         {slides.map((s, i) => (
-          <div
-            key={s.title}
-            className={`transition-all duration-700 ${i === index ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none absolute inset-x-8 md:inset-x-14 top-14 md:top-20"}`}
-            aria-hidden={i !== index}
-          >
-            <span className="inline-flex items-center gap-1.5 text-xs px-3 py-1 rounded-full glass-media mb-5">
-              <Sparkles className="size-3" /> {s.eyebrow}
-            </span>
-            <h1 className="text-4xl md:text-6xl font-display font-semibold leading-[1.05] on-media">
-              {s.title}
-              <br />
-              <span className="on-media-muted">{s.highlight}</span>
-            </h1>
-            <p className="mt-4 max-w-md on-media-muted">{s.body}</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link
-                to={s.cta.to}
-                className="inline-flex items-center gap-2 px-5 h-11 rounded-full bg-primary text-primary-foreground font-medium hover:opacity-90 transition"
-              >
-                {s.cta.label} <ArrowUpRight className="size-4" />
-              </Link>
-              <Link
-                to="/search"
-                className="inline-flex items-center gap-2 px-5 h-11 rounded-full glass-media hover:opacity-90 transition"
-              >
-                Open search
-              </Link>
+          <div key={s.image} className="relative h-full w-full shrink-0 grow-0 basis-full">
+            <img
+              src={s.image}
+              alt=""
+              width={1920}
+              height={1088}
+              loading={i === 0 ? "eager" : "lazy"}
+              className="absolute inset-0 size-full object-cover"
+            />
+            <div className="absolute inset-0" style={{ background: "var(--gradient-media-scrim)" }} />
+
+            <div className="relative flex h-full max-w-2xl flex-col justify-center px-8 md:px-14 py-10">
+              <span className="inline-flex w-fit items-center gap-1.5 text-xs px-3 py-1 rounded-full glass-media mb-5">
+                <Sparkles className="size-3" /> {s.eyebrow}
+              </span>
+              <h1 className="text-3xl md:text-5xl font-display font-semibold leading-[1.05] on-media">
+                {s.title}
+                <br />
+                <span className="on-media-muted">{s.highlight}</span>
+              </h1>
+              <p className="mt-4 max-w-md on-media-muted">{s.body}</p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link
+                  to={s.cta.to}
+                  className="inline-flex items-center gap-2 px-5 h-11 rounded-full bg-primary text-primary-foreground font-medium hover:opacity-90 transition"
+                >
+                  {s.cta.label} <ArrowUpRight className="size-4" />
+                </Link>
+                <Link
+                  to="/search"
+                  className="inline-flex items-center gap-2 px-5 h-11 rounded-full glass-media hover:opacity-90 transition"
+                >
+                  Open search
+                </Link>
+              </div>
             </div>
           </div>
         ))}
