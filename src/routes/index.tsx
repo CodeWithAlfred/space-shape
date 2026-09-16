@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, Sparkles, TrendingUp } from "lucide-react";
+import { ArrowUpRight, TrendingUp } from "lucide-react";
 import { TopNav } from "@/components/TopNav";
 import { PropertyCard } from "@/components/PropertyCard";
 import { FloatingTools } from "@/components/FloatingTools";
+import { HeroCarousel } from "@/components/HeroCarousel";
 import { properties } from "@/lib/properties";
-import heroImg from "@/assets/hero-tower.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -43,30 +43,8 @@ function Dashboard() {
 
       <main className="px-6 py-8">
         {/* Hero */}
-        <section className="relative overflow-hidden rounded-3xl border border-border/60 mb-8">
-          <img src={heroImg} alt="" className="absolute inset-0 size-full object-cover opacity-40" width={1600} height={1024} />
-          <div className="absolute inset-0" style={{ background: "var(--gradient-hero)", opacity: 0.85 }} />
-          <div className="relative px-8 md:px-12 py-12 md:py-16 max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 text-xs px-3 py-1 rounded-full glass mb-5">
-              <Sparkles className="size-3 text-primary" /> Personalized by SpaCy
-            </span>
-            <h1 className="text-4xl md:text-5xl font-display font-semibold leading-[1.05]">
-              Specify your space.<br />
-              <span className="text-gradient">Shape your future.</span>
-            </h1>
-            <p className="mt-4 text-muted-foreground max-w-md">
-              Your AI co-pilot for property discovery, ROI forecasting and side-by-side comparison — across residential, office and commercial.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link to="/fyp" className="inline-flex items-center gap-2 px-5 h-11 rounded-full bg-[image:var(--gradient-indigo)] text-primary-foreground font-medium shadow-glow hover:opacity-95 transition">
-                Explore For You <ArrowUpRight className="size-4" />
-              </Link>
-              <Link to="/search" className="inline-flex items-center gap-2 px-5 h-11 rounded-full glass hover:bg-secondary transition">
-                Open search
-              </Link>
-            </div>
-          </div>
-        </section>
+        <HeroCarousel />
+
 
         {/* Stats */}
         <section className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
