@@ -33,87 +33,118 @@ export function TopNav() {
   }, [pathname]);
 
   return (
-    <header className="sticky top-3 z-50 px-3 md:px-6 pt-1">
-      <div className="rounded-full border border-border bg-[color-mix(in_srgb,var(--surface)_88%,transparent)] backdrop-blur-xl shadow-card">
-        <div className="px-4 md:px-5 h-14 md:h-16 flex items-center gap-6">
-          <Link to="/" className="flex items-center gap-2 font-display font-semibold text-lg text-foreground shrink-0">
-            <span className="size-7 rounded-lg bg-[image:var(--gradient-indigo)] grid place-items-center">
-              <Sparkles className="size-4 text-primary-foreground" />
-            </span>
-            <span>SpaCfy</span>
-          </Link>
-
-          <nav className="hidden lg:flex items-center gap-1 min-w-0">
-            {items.map((i) => {
-              const active = pathname.startsWith(i.to);
-              const Icon = i.icon;
-              return (
-                <Link
-                  key={i.to}
-                  to={i.to}
-                  className={`px-3 py-1.5 rounded-full text-sm font-medium transition inline-flex items-center gap-1.5 ${
-                    active
-                      ? "bg-primary text-primary-foreground"
-                      : "text-foreground/75 hover:text-foreground hover:bg-secondary"
-                  }`}
-                >
-                  <Icon className="size-3.5" />
-                  {i.label}
-                </Link>
-              );
-            })}
-          </nav>
-
-          <div className="ml-auto flex items-center gap-2 md:gap-3">
-            <button
-              className="relative size-9 grid place-items-center rounded-full border border-border text-foreground hover:bg-secondary transition"
-              aria-label="Notifications"
+    <>
+      {/* Floating bar — large screens only */}
+      <header className="hidden lg:block sticky top-3 z-50 px-[clamp(0.75rem,2vw,1.5rem)] pt-1">
+        <div className="rounded-full border border-border bg-[color-mix(in_srgb,var(--surface)_88%,transparent)] backdrop-blur-xl shadow-card transition-all duration-500 ease-out">
+          <div className="px-5 h-[clamp(3.25rem,4.5vw,4rem)] flex items-center gap-[clamp(1rem,2.5vw,2rem)]">
+            <Link
+              to="/"
+              className="flex items-center gap-2 font-display font-semibold text-[clamp(1rem,1.2vw,1.15rem)] text-foreground shrink-0 transition-transform duration-300 hover:scale-[1.02]"
             >
-              <Bell className="size-4" />
-              <span className="absolute top-2 right-2 size-1.5 rounded-full bg-primary"></span>
-            </button>
+              <span className="size-7 rounded-lg bg-[image:var(--gradient-indigo)] grid place-items-center">
+                <Sparkles className="size-4 text-primary-foreground" />
+              </span>
+              <span>SpaCfy</span>
+            </Link>
 
-            {user ? (
-              <>
-                <Link
-                  to="/profile"
-                  className="hidden lg:flex items-center gap-2 h-9 px-3 rounded-full border border-border text-sm text-foreground hover:bg-secondary transition"
-                >
-                  <UserIcon className="size-4" />
-                  <span className="max-w-[140px] truncate">{user.email}</span>
-                </Link>
-                <button
-                  onClick={() => signOut()}
-                  className="hidden lg:grid size-9 place-items-center rounded-full border border-border text-foreground hover:bg-secondary transition"
-                  aria-label="Sign out"
-                >
-                  <LogOut className="size-4" />
-                </button>
-              </>
-            ) : (
-              <Link
-                to="/auth"
-                className="hidden sm:inline-flex items-center gap-2 px-4 h-9 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:opacity-90 transition"
+            <nav className="flex items-center gap-1 min-w-0">
+              {items.map((i) => {
+                const active = pathname.startsWith(i.to);
+                const Icon = i.icon;
+                return (
+                  <Link
+                    key={i.to}
+                    to={i.to}
+                    className={`px-3 py-1.5 rounded-full text-sm font-medium inline-flex items-center gap-1.5 transition-all duration-300 ease-out ${
+                      active
+                        ? "bg-primary text-primary-foreground"
+                        : "text-foreground/75 hover:text-foreground hover:bg-secondary"
+                    }`}
+                  >
+                    <Icon className="size-3.5" />
+                    {i.label}
+                  </Link>
+                );
+              })}
+            </nav>
+
+            <div className="ml-auto flex items-center gap-3">
+              <button
+                className="relative size-9 grid place-items-center rounded-full border border-border text-foreground hover:bg-secondary transition-colors duration-300"
+                aria-label="Notifications"
               >
-                <Sparkles className="size-4" /> Join SpaCfy
-              </Link>
-            )}
+                <Bell className="size-4" />
+                <span className="absolute top-2 right-2 size-1.5 rounded-full bg-primary" />
+              </button>
 
-            <button
-              type="button"
-              onClick={() => setOpen((o) => !o)}
-              aria-label={open ? "Close menu" : "Open menu"}
-              aria-expanded={open}
-              className="lg:hidden size-9 grid place-items-center rounded-full bg-primary text-primary-foreground transition"
-            >
-              {open ? <X className="size-4" /> : <Menu className="size-4" />}
-            </button>
+              {user ? (
+                <>
+                  <Link
+                    to="/profile"
+                    className="flex items-center gap-2 h-9 px-3 rounded-full border border-border text-sm text-foreground hover:bg-secondary transition-colors duration-300"
+                  >
+                    <UserIcon className="size-4" />
+                    <span className="max-w-[140px] truncate">{user.email}</span>
+                  </Link>
+                  <button
+                    onClick={() => signOut()}
+                    className="size-9 grid place-items-center rounded-full border border-border text-foreground hover:bg-secondary transition-colors duration-300"
+                    aria-label="Sign out"
+                  >
+                    <LogOut className="size-4" />
+                  </button>
+                </>
+              ) : (
+                <Link
+                  to="/auth"
+                  className="inline-flex items-center gap-2 px-4 h-9 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:opacity-90 transition-all duration-300"
+                >
+                  <Sparkles className="size-4" /> Join SpaCfy
+                </Link>
+              )}
+            </div>
           </div>
         </div>
-      </div>
+      </header>
 
-      {open && (
-        <div className="lg:hidden absolute right-3 md:right-6 mt-2 w-60 max-w-[75vw] rounded-3xl border border-border bg-surface shadow-card p-2">
+      {/* Floating action button + dropdown — small screens */}
+      <div className="lg:hidden fixed top-4 right-4 z-50 flex flex-col items-end gap-2">
+        <button
+          type="button"
+          onClick={() => setOpen((o) => !o)}
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          className="size-12 grid place-items-center rounded-full bg-primary text-primary-foreground shadow-card transition-transform duration-300 ease-out active:scale-95"
+        >
+          <span className="relative grid place-items-center">
+            <Menu
+              className={`size-5 transition-all duration-300 ease-out ${open ? "opacity-0 rotate-90 scale-75" : "opacity-100 rotate-0 scale-100"}`}
+            />
+            <X
+              className={`size-5 absolute transition-all duration-300 ease-out ${open ? "opacity-100 rotate-0 scale-100" : "opacity-0 -rotate-90 scale-75"}`}
+            />
+          </span>
+        </button>
+
+        <div
+          className={`w-60 max-w-[75vw] origin-top-right rounded-3xl border border-border bg-[color-mix(in_srgb,var(--surface)_94%,transparent)] backdrop-blur-xl shadow-card p-2 transition-all duration-300 ease-out ${
+            open ? "opacity-100 translate-y-0 scale-100" : "pointer-events-none opacity-0 -translate-y-2 scale-95"
+          }`}
+          aria-hidden={!open}
+        >
+          <Link
+            to="/"
+            className="flex items-center gap-2.5 px-3 h-11 rounded-2xl font-display font-semibold text-foreground hover:bg-secondary transition-colors duration-300"
+          >
+            <span className="size-6 rounded-lg bg-[image:var(--gradient-indigo)] grid place-items-center">
+              <Sparkles className="size-3.5 text-primary-foreground" />
+            </span>
+            SpaCfy
+          </Link>
+
+          <div className="my-2 h-px bg-border" />
+
           {items.map((i) => {
             const active = pathname.startsWith(i.to);
             const Icon = i.icon;
@@ -121,7 +152,7 @@ export function TopNav() {
               <Link
                 key={i.to}
                 to={i.to}
-                className={`flex items-center gap-2.5 px-3 h-11 rounded-2xl text-sm font-medium transition ${
+                className={`flex items-center gap-2.5 px-3 h-11 rounded-2xl text-sm font-medium transition-colors duration-300 ${
                   active ? "bg-primary text-primary-foreground" : "text-foreground hover:bg-secondary"
                 }`}
               >
@@ -137,14 +168,14 @@ export function TopNav() {
             <>
               <Link
                 to="/profile"
-                className="flex items-center gap-2.5 px-3 h-11 rounded-2xl text-sm text-foreground hover:bg-secondary transition"
+                className="flex items-center gap-2.5 px-3 h-11 rounded-2xl text-sm text-foreground hover:bg-secondary transition-colors duration-300"
               >
                 <UserIcon className="size-4" />
                 <span className="truncate">{user.email}</span>
               </Link>
               <button
                 onClick={() => signOut()}
-                className="w-full flex items-center gap-2.5 px-3 h-11 rounded-2xl text-sm text-foreground hover:bg-secondary transition"
+                className="w-full flex items-center gap-2.5 px-3 h-11 rounded-2xl text-sm text-foreground hover:bg-secondary transition-colors duration-300"
               >
                 <LogOut className="size-4" /> Sign out
               </button>
@@ -158,7 +189,7 @@ export function TopNav() {
             </Link>
           )}
         </div>
-      )}
-    </header>
+      </div>
+    </>
   );
 }
