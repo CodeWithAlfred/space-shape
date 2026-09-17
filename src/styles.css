@@ -96,11 +96,26 @@
     border-color: var(--color-border);
   }
 
+  html {
+    /* fluid base size so every rem-based size scales smoothly with the viewport */
+    font-size: clamp(14.5px, 0.35vw + 13.8px, 17px);
+    scroll-behavior: smooth;
+    interpolate-size: allow-keywords;
+  }
+
   html, body {
     background: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 
   body {
