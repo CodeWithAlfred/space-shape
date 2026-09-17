@@ -1,5 +1,18 @@
+import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Bell, Sparkles, LogOut, User as UserIcon, Bookmark, Inbox, Search, Home, Calendar } from "lucide-react";
+import {
+  Bell,
+  Sparkles,
+  LogOut,
+  User as UserIcon,
+  Bookmark,
+  Inbox,
+  Search,
+  Home,
+  Calendar,
+  Menu,
+  X,
+} from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 
 const items = [
@@ -13,18 +26,94 @@ const items = [
 export function TopNav() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const { user, signOut } = useAuth();
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
 
   return (
-    <header className="sticky top-0 z-40 glass border-b border-border/60">
-      <div className="px-6 h-16 flex items-center gap-8">
-        <Link to="/" className="flex items-center gap-2 font-display font-semibold text-lg">
-          <span className="size-7 rounded-lg bg-[image:var(--gradient-indigo)] grid place-items-center shadow-glow">
-            <Sparkles className="size-4 text-primary-foreground" />
-          </span>
-          <span>SpaCfy</span>
-        </Link>
+    <header className="sticky top-3 z-50 px-3 md:px-6 pt-1">
+      <div className="rounded-full border border-border bg-[color-mix(in_srgb,var(--surface)_88%,transparent)] backdrop-blur-xl shadow-card">
+        <div className="px-4 md:px-5 h-14 md:h-16 flex items-center gap-6">
+          <Link to="/" className="flex items-center gap-2 font-display font-semibold text-lg text-foreground shrink-0">
+            <span className="size-7 rounded-lg bg-[image:var(--gradient-indigo)] grid place-items-center">
+              <Sparkles className="size-4 text-primary-foreground" />
+            </span>
+            <span>SpaCfy</span>
+          </Link>
 
-        <nav className="hidden md:flex items-center gap-1">
+          <nav className="hidden lg:flex items-center gap-1 min-w-0">
+            {items.map((i) => {
+              const active = pathname.startsWith(i.to);
+              const Icon = i.icon;
+              return (
+                <Link
+                  key={i.to}
+                  to={i.to}
+                  className={`px-3 py-1.5 rounded-full text-sm font-medium transition inline-flex items-center gap-1.5 ${
+                    active
+                      ? "bg-primary text-primary-foreground"
+                      : "text-foreground/75 hover:text-foreground hover:bg-secondary"
+                  }`}
+                >
+                  <Icon className="size-3.5" />
+                  {i.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="ml-auto flex items-center gap-2 md:gap-3">
+            <button
+              className="relative size-9 grid place-items-center rounded-full border border-border text-foreground hover:bg-secondary transition"
+              aria-label="Notifications"
+            >
+              <Bell className="size-4" />
+              <span className="absolute top-2 right-2 size-1.5 rounded-full bg-primary"></span>
+            </button>
+
+            {user ? (
+              <>
+                <Link
+                  to="/profile"
+                  className="hidden lg:flex items-center gap-2 h-9 px-3 rounded-full border border-border text-sm text-foreground hover:bg-secondary transition"
+                >
+                  <UserIcon className="size-4" />
+                  <span className="max-w-[140px] truncate">{user.email}</span>
+                </Link>
+                <button
+                  onClick={() => signOut()}
+                  className="hidden lg:grid size-9 place-items-center rounded-full border border-border text-foreground hover:bg-secondary transition"
+                  aria-label="Sign out"
+                >
+                  <LogOut className="size-4" />
+                </button>
+              </>
+            ) : (
+              <Link
+                to="/auth"
+                className="hidden sm:inline-flex items-center gap-2 px-4 h-9 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:opacity-90 transition"
+              >
+                <Sparkles className="size-4" /> Join SpaCfy
+              </Link>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setOpen((o) => !o)}
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              className="lg:hidden size-9 grid place-items-center rounded-full bg-primary text-primary-foreground transition"
+            >
+              {open ? <X className="size-4" /> : <Menu className="size-4" />}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {open && (
+        <div className="lg:hidden absolute right-3 md:right-6 mt-2 w-60 max-w-[75vw] rounded-3xl border border-border bg-surface shadow-card p-2">
           {items.map((i) => {
             const active = pathname.startsWith(i.to);
             const Icon = i.icon;
@@ -32,51 +121,44 @@ export function TopNav() {
               <Link
                 key={i.to}
                 to={i.to}
-                className={`px-3 py-1.5 rounded-full text-sm transition inline-flex items-center gap-1.5 ${
-                  active
-                    ? "bg-primary/15 text-foreground"
-                    : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                className={`flex items-center gap-2.5 px-3 h-11 rounded-2xl text-sm font-medium transition ${
+                  active ? "bg-primary text-primary-foreground" : "text-foreground hover:bg-secondary"
                 }`}
               >
-                <Icon className="size-3.5" />
+                <Icon className="size-4" />
                 {i.label}
               </Link>
             );
           })}
-        </nav>
 
-        <div className="ml-auto flex items-center gap-3">
-          <button className="relative size-9 grid place-items-center rounded-full glass hover:bg-secondary transition">
-            <Bell className="size-4" />
-            <span className="absolute top-2 right-2 size-1.5 rounded-full bg-primary"></span>
-          </button>
+          <div className="my-2 h-px bg-border" />
+
           {user ? (
             <>
               <Link
                 to="/profile"
-                className="hidden sm:flex items-center gap-2 h-9 px-3 rounded-full glass text-sm hover:bg-secondary transition"
+                className="flex items-center gap-2.5 px-3 h-11 rounded-2xl text-sm text-foreground hover:bg-secondary transition"
               >
-                <UserIcon className="size-4 text-muted-foreground" />
-                <span className="max-w-[140px] truncate">{user.email}</span>
+                <UserIcon className="size-4" />
+                <span className="truncate">{user.email}</span>
               </Link>
               <button
                 onClick={() => signOut()}
-                className="size-9 grid place-items-center rounded-full glass hover:bg-secondary transition"
-                aria-label="Sign out"
+                className="w-full flex items-center gap-2.5 px-3 h-11 rounded-2xl text-sm text-foreground hover:bg-secondary transition"
               >
-                <LogOut className="size-4" />
+                <LogOut className="size-4" /> Sign out
               </button>
             </>
           ) : (
             <Link
               to="/auth"
-              className="inline-flex items-center gap-2 px-4 h-9 rounded-full bg-[image:var(--gradient-indigo)] text-primary-foreground text-sm font-medium shadow-glow hover:opacity-95 transition"
+              className="flex items-center gap-2.5 px-3 h-11 rounded-2xl bg-primary text-primary-foreground text-sm font-medium"
             >
               <Sparkles className="size-4" /> Join SpaCfy
             </Link>
           )}
         </div>
-      </div>
+      )}
     </header>
   );
 }
