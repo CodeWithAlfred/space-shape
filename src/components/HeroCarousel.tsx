@@ -59,7 +59,10 @@ export function HeroCarousel() {
   }, []);
 
   return (
-    <section className="relative overflow-hidden rounded-3xl border border-border/60 mb-8 h-[50vh] min-h-[360px]">
+    <section
+      className="relative overflow-hidden rounded-3xl border border-border/60 mb-8 transition-[height] duration-500 ease-out"
+      style={{ height: "clamp(320px, 50vh, 760px)" }}
+    >
       <div
         className="flex h-full w-full transition-transform duration-1000 ease-in-out"
         style={{ transform: `translateX(-${index * 100}%)` }}
@@ -72,7 +75,10 @@ export function HeroCarousel() {
               width={1920}
               height={1088}
               loading={i === 0 ? "eager" : "lazy"}
-              className="absolute inset-0 size-full object-cover"
+              sizes="100vw"
+              decoding="async"
+              className="absolute inset-0 size-full object-cover object-center will-change-transform"
+              style={{ transition: "object-position 400ms ease-out" }}
             />
             <div className="absolute inset-0" style={{ background: "var(--gradient-media-scrim)" }} />
 
