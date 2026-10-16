@@ -1,3 +1,4 @@
+import type { ErrorComponentProps } from "@tanstack/react-router";
 import { Link, useRouter } from "@tanstack/react-router";
 import { AlertTriangle, Compass } from "lucide-react";
 import { useEffect } from "react";
@@ -26,7 +27,7 @@ export function MissingPage() {
   );
 }
 
-export function AppErrorPage({ error, reset }: { error: Error; reset: () => void }) {
+export function AppErrorPage({ error, reset }: ErrorComponentProps) {
   const router = useRouter();
 
   useEffect(() => {
