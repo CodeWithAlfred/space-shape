@@ -6,6 +6,7 @@ import p5 from "@/assets/prop-5.jpg";
 import p6 from "@/assets/prop-6.jpg";
 import p7 from "@/assets/prop-7.jpg";
 import p8 from "@/assets/prop-8.jpg";
+import { filterToCurrentMarket, listMarketAreas } from "@/lib/market-scope";
 
 export type ListingKind = "buy" | "rent" | "lease";
 export type PropertyCategory = "residential" | "office" | "commercial";
@@ -190,14 +191,17 @@ export const properties: Property[] = [
   },
 ];
 
-export const getProperty = (id: string) => properties.find((p) => p.id === id);
+export const marketProperties = filterToCurrentMarket(properties);
+export const marketAreas = listMarketAreas(marketProperties);
+
+export const getProperty = (id: string) => marketProperties.find((p) => p.id === id);
 
 export const similarProperties = (p: Property, limit = 4) => {
   const min = p.priceUSD * 0.7;
   const max = p.priceUSD * 1.4;
-  return properties
+  return marketProperties
     .filter((x) => x.id !== p.id && x.subType === p.subType && x.priceUSD >= min && x.priceUSD <= max)
-    .concat(properties.filter((x) => x.id !== p.id && x.type === p.type && x.subType !== p.subType))
+    .concat(marketProperties.filter((x) => x.id !== p.id && x.type === p.type && x.subType !== p.subType))
     .filter((x, i, arr) => arr.findIndex((y) => y.id === x.id) === i)
     .slice(0, limit);
 };
@@ -214,8 +218,8 @@ export const propertyGallery = (p: Property): string[] => {
 };
 
 export const getAgentBySlug = (slug: string) =>
-  properties.map((p) => p.agent).find((a) => a.slug === slug);
+  marketProperties.map((p) => p.agent).find((a) => a.slug === slug);
 
 export const propertiesByAgentSlug = (slug: string) =>
-  properties.filter((p) => p.agent.slug === slug);
+  marketProperties.filter((p) => p.agent.slug === slug);
 

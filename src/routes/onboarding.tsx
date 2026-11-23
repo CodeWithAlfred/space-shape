@@ -5,9 +5,20 @@ import { Building2, Check, Coins, Home, KeyRound, Sparkles, Users } from "lucide
 import { TopNav } from "@/components/TopNav";
 import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
+import { marketAreas } from "@/lib/properties";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/onboarding")({
-  head: () => ({ meta: [{ title: "Get started — SpaCfy" }] }),
+  head: () => ({
+    meta: [
+      { title: "Set Your Nairobi Property Interests · SpaCfy" },
+      { name: "description", content: "Choose your property interests and Nairobi neighborhoods to personalize your SpaCfy feed." },
+      { property: "og:title", content: "Set Your Nairobi Property Interests · SpaCfy" },
+      { property: "og:description", content: "Personalize your property feed with Nairobi neighborhoods and property types." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Onboarding,
 });
 
@@ -70,7 +81,7 @@ function Onboarding() {
           {step === 1 ? "What brings you to SpaCfy?" : "What are you into?"}
         </h1>
         <p className="text-muted-foreground mt-2">
-          {step === 1 ? "Pick the role that fits — we'll tune the feed around it." : "Choose a few interests to personalize your Home feed."}
+          {step === 1 ? "Pick the role that fits — we'll tune the feed around it." : "Choose property types and Nairobi neighborhoods for your Home feed."}
         </p>
 
         {step === 1 && (
@@ -123,6 +134,27 @@ function Onboarding() {
                   </button>
                 );
               })}
+            </div>
+            <div className="mt-7">
+              <h2 className="font-display text-lg font-semibold">Nairobi neighborhoods</h2>
+              <p className="mt-1 mb-3 text-sm text-muted-foreground">Choose the areas you want to explore.</p>
+              <div className="flex flex-wrap gap-2">
+                {marketAreas.map((area) => {
+                  const active = interests.includes(area);
+                  return (
+                    <Button
+                      key={area}
+                      type="button"
+                      size="sm"
+                      variant={active ? "default" : "outline"}
+                      className="rounded-full"
+                      onClick={() => toggle(area)}
+                    >
+                      {area}
+                    </Button>
+                  );
+                })}
+              </div>
             </div>
             <p className="text-xs text-muted-foreground mt-3">{interests.length} selected</p>
           </section>

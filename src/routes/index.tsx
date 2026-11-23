@@ -1,18 +1,20 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, TrendingUp } from "lucide-react";
+import { ArrowUpRight, MapPin, TrendingUp } from "lucide-react";
 import { TopNav } from "@/components/TopNav";
 import { PropertyCard } from "@/components/PropertyCard";
 import { FloatingTools } from "@/components/FloatingTools";
 import { HeroCarousel } from "@/components/HeroCarousel";
-import { properties } from "@/lib/properties";
+import { marketAreas, marketProperties } from "@/lib/properties";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "SpaCfy — Specify your space. Shape your future." },
-      { name: "description", content: "AI-personalized real estate dashboard. Discover, compare and forecast properties with SpaCy." },
-      { property: "og:title", content: "SpaCfy — Specify your space" },
-      { property: "og:description", content: "AI-personalized real estate dashboard." },
+      { title: "Nairobi Property Discovery | SpaCfy" },
+      { name: "description", content: "Discover homes, rentals, and commercial property across Nairobi, Kenya with SpaCfy." },
+      { property: "og:title", content: "Nairobi Property Discovery | SpaCfy" },
+      { property: "og:description", content: "Explore property listings across Nairobi neighborhoods with SpaCfy." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Dashboard,
@@ -35,7 +37,7 @@ function Stat({ label, value, delta }: { label: string; value: string; delta?: s
 }
 
 function Dashboard() {
-  const recs = properties.slice(0, 8);
+  const recs = marketProperties.slice(0, 8);
 
   return (
     <div className="min-h-screen">
@@ -44,6 +46,13 @@ function Dashboard() {
       <main className="px-6 py-8">
         {/* Hero */}
         <HeroCarousel />
+
+        <div className="mb-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
+          <MapPin className="size-4 text-primary" />
+          <span className="font-medium text-foreground">Nairobi, Kenya</span>
+          <span aria-hidden="true">·</span>
+          <span>{marketAreas.length} neighborhoods</span>
+        </div>
 
 
         {/* Stats */}
@@ -57,8 +66,8 @@ function Dashboard() {
         <section>
           <div className="flex items-end justify-between mb-4">
             <div>
-              <h2 className="text-2xl font-display font-semibold">Curated for you</h2>
-              <p className="text-sm text-muted-foreground">Recommendations refined by SpaCy from your preferences.</p>
+              <h2 className="text-2xl font-display font-semibold">Curated around Nairobi</h2>
+              <p className="text-sm text-muted-foreground">Recommendations from Nairobi neighborhoods, refined by SpaCy.</p>
             </div>
             <Link to="/fyp" className="text-sm text-muted-foreground hover:text-foreground flex items-center gap-1">
               See all <ArrowUpRight className="size-3" />

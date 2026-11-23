@@ -12,8 +12,12 @@ export const Route = createFileRoute("/auth")({
   component: AuthPage,
   head: () => ({
     meta: [
-      { title: "Sign in to SpaCfy — Global real estate network" },
-      { name: "description", content: "Join SpaCfy to list properties, contact agencies, and unlock full property insights worldwide." },
+      { title: "Sign in to SpaCfy — Nairobi property network" },
+      { name: "description", content: "Join SpaCfy to explore Nairobi properties, contact local agencies, and connect with the real estate community." },
+      { property: "og:title", content: "Sign in to SpaCfy — Nairobi property network" },
+      { property: "og:description", content: "Explore Nairobi properties and connect with local agencies on SpaCfy." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
 });
@@ -91,12 +95,12 @@ function AuthPage() {
         </Link>
         <div className="relative space-y-6 max-w-md">
           <h1 className="font-display text-4xl leading-tight">
-            The global network for real estate.
+            The property network for Nairobi.
           </h1>
           <p className="text-white/85 text-base leading-relaxed">
-            Join thousands of agents, agencies, and buyers connecting on properties from
-            Nairobi to New York. Unlock full listings, contact agencies directly, and post
-            your own space.
+            Join agents, agencies, and property seekers exploring homes and workspaces
+            across Nairobi neighborhoods. Unlock full listings, contact agencies directly,
+            and post your own space.
           </p>
           <ul className="space-y-3 text-sm text-white/90">
             <li className="flex items-center gap-3"><span className="size-1.5 rounded-full bg-white" /> View full property profiles & analytics</li>

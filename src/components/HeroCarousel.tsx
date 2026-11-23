@@ -18,18 +18,18 @@ type Slide = {
 const slides: Slide[] = [
   {
     image: slide1,
-    eyebrow: "Personalized by SpaCy",
+    eyebrow: "Nairobi, Kenya",
     title: "Specify your space.",
     highlight: "Shape your future.",
-    body: "SpaCfy is where the world's property comes to you — an AI co-pilot for discovery, ROI forecasting and side-by-side comparison.",
-    cta: { label: "Explore For You", to: "/fyp" },
+    body: "Explore homes and workspaces across Nairobi, with local insights to help you choose what comes next.",
+    cta: { label: "Explore Nairobi", to: "/fyp" },
   },
   {
     image: slide2,
     eyebrow: "Immersive discovery",
     title: "A feed that learns",
     highlight: "what home means to you.",
-    body: "Scroll an endless, visual feed of homes tuned to your budget, neighbourhoods and lifestyle — save them into collections as you go.",
+    body: "Kilimani, Westlands, Karen and beyond — find spaces that fit your budget, neighborhood, and lifestyle.",
     cta: { label: "Open your feed", to: "/fyp" },
   },
   {
@@ -37,15 +37,15 @@ const slides: Slide[] = [
     eyebrow: "Data-rich decisions",
     title: "Compare, forecast,",
     highlight: "then decide with proof.",
-    body: "Yield, price trends, safety scores and nearby amenities on every listing — residential, office and commercial in one place.",
+    body: "Compare yields, prices, safety scores, and nearby amenities across residential, office, and commercial listings.",
     cta: { label: "Search & compare", to: "/search" },
   },
   {
     image: slide4,
-    eyebrow: "Trusted agents worldwide",
+    eyebrow: "Nairobi property network",
     title: "Meet the people",
     highlight: "behind every listing.",
-    body: "Follow agents and agencies, message them directly and schedule viewings — from a single verified profile.",
+    body: "Follow agents and agencies serving Nairobi, message them directly, and schedule local viewings.",
     cta: { label: "Browse listings", to: "/search" },
   },
 ];

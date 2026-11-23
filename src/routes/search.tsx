@@ -2,14 +2,19 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { TopNav } from "@/components/TopNav";
 import { PropertyCard } from "@/components/PropertyCard";
-import { properties } from "@/lib/properties";
+import { getMarketArea, marketAreas, marketProperties } from "@/lib/properties";
 import { Search, SlidersHorizontal, Sparkles, MapPin } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/search")({
   head: () => ({
     meta: [
       { title: "Search · SpaCfy" },
-      { name: "description", content: "Search and compare properties with map-integrated, AI-refined filters." },
+      { name: "description", content: "Search and compare Nairobi homes, rentals, and commercial property with local area filters." },
+      { property: "og:title", content: "Search Nairobi Properties · SpaCfy" },
+      { property: "og:description", content: "Explore homes and commercial listings across Nairobi neighborhoods." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: SearchPage,
@@ -19,9 +24,14 @@ const smart = ["Family-friendly near Kilimani", "High yield commercial", "Urban 
 
 function SearchPage() {
   const [q, setQ] = useState("");
+  const [selectedArea, setSelectedArea] = useState("All Nairobi");
   const filtered = useMemo(
-    () => properties.filter((p) => (q ? (p.title + p.location + p.tags.join(" ")).toLowerCase().includes(q.toLowerCase()) : true)),
-    [q]
+    () => marketProperties.filter((p) => {
+      const matchesArea = selectedArea === "All Nairobi" || getMarketArea(p.location) === selectedArea;
+      const searchable = `${p.title} ${p.location} ${p.tags.join(" ")} ${p.city} ${p.country}`.toLowerCase();
+      return matchesArea && (!q || searchable.includes(q.toLowerCase()));
+    }),
+    [q, selectedArea]
   );
 
   return (
@@ -44,6 +54,35 @@ function SearchPage() {
               <SlidersHorizontal className="size-4" /> Filters
             </button>
           </div>
+          <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+            <MapPin className="size-3.5 text-primary" />
+            <span className="font-medium text-foreground">Nairobi, Kenya</span>
+            <span aria-hidden="true">·</span>
+            <span>Neighborhood</span>
+          </div>
+          <div className="mt-2 flex gap-2 overflow-x-auto no-scrollbar">
+            <Button
+              type="button"
+              size="sm"
+              variant={selectedArea === "All Nairobi" ? "default" : "outline"}
+              className="shrink-0 rounded-full"
+              onClick={() => setSelectedArea("All Nairobi")}
+            >
+              All Nairobi
+            </Button>
+            {marketAreas.map((area) => (
+              <Button
+                key={area}
+                type="button"
+                size="sm"
+                variant={selectedArea === area ? "default" : "outline"}
+                className="shrink-0 rounded-full"
+                onClick={() => setSelectedArea(area)}
+              >
+                {area}
+              </Button>
+            ))}
+          </div>
           <div className="flex flex-wrap gap-2 mt-3">
             <span className="text-xs text-muted-foreground inline-flex items-center gap-1 mr-1"><Sparkles className="size-3 text-primary" /> SpaCy suggests</span>
             {smart.map((s) => (
@@ -56,7 +95,7 @@ function SearchPage() {
 
         <div className="grid lg:grid-cols-[1fr_420px] gap-6 mt-6">
           <section>
-            <div className="text-sm text-muted-foreground mb-3">{filtered.length} matching properties</div>
+            <div className="text-sm text-muted-foreground mb-3">{filtered.length} properties · {selectedArea === "All Nairobi" ? "Nairobi, Kenya" : `${selectedArea}, Nairobi`}</div>
             <div className="grid sm:grid-cols-2 gap-4">
               {filtered.map((p) => <PropertyCard key={p.id} p={p} />)}
             </div>
@@ -87,7 +126,7 @@ function SearchPage() {
                 </div>
               ))}
               <div className="absolute bottom-4 left-4 right-4 glass rounded-2xl p-3 text-xs text-muted-foreground">
-                Map preview · drag to refine area, pinch to zoom
+                Nairobi, Kenya · select an area to narrow listings
               </div>
             </div>
           </aside>
