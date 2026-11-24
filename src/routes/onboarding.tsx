@@ -7,6 +7,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
 import { marketAreas } from "@/lib/properties";
 import { Button } from "@/components/ui/button";
+import { GoogleMapEmbed } from "@/components/GoogleMapEmbed";
 
 export const Route = createFileRoute("/onboarding")({
   head: () => ({
@@ -43,6 +44,7 @@ function Onboarding() {
   const [step, setStep] = useState<1 | 2>(1);
   const [role, setRole] = useState<string>("");
   const [interests, setInterests] = useState<string[]>([]);
+  const [previewArea, setPreviewArea] = useState("Nairobi");
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
@@ -148,13 +150,22 @@ function Onboarding() {
                       size="sm"
                       variant={active ? "default" : "outline"}
                       className="rounded-full"
-                      onClick={() => toggle(area)}
+                      onClick={() => {
+                        toggle(area);
+                        setPreviewArea(area);
+                      }}
                     >
                       {area}
                     </Button>
                   );
                 })}
               </div>
+              <p className="mt-4 mb-2 text-xs text-muted-foreground">Map preview · {previewArea}</p>
+              <GoogleMapEmbed
+                location={previewArea === "Nairobi" ? "Nairobi, Kenya" : `${previewArea}, Nairobi, Kenya`}
+                title={`${previewArea} neighborhood map`}
+                className="h-64"
+              />
             </div>
             <p className="text-xs text-muted-foreground mt-3">{interests.length} selected</p>
           </section>

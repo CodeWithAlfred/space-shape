@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState, useMemo } from "react";
 import { TopNav } from "@/components/TopNav";
 import { PropertyGallery } from "@/components/PropertyGallery";
+import { GoogleMapEmbed } from "@/components/GoogleMapEmbed";
 import { ContactAgencyDialog } from "@/components/ContactAgencyDialog";
 import { ScheduleTourDialog } from "@/components/ScheduleTourDialog";
 import { SaveButton } from "@/components/SaveButton";
@@ -25,8 +26,11 @@ export const Route = createFileRoute("/property/$id")({
     return {
       meta: [
         { title: p ? `${p.title} · SpaCfy` : "Property · SpaCfy" },
-        { name: "description", content: p ? `${p.subType} in ${p.location} — ${p.price}. Listed by ${p.agent.agency}.` : "Property details" },
-        ...(p ? [{ property: "og:image", content: p.image }] : []),
+        { name: "description", content: p ? `${p.subType} in ${p.location}, ${p.country} — ${p.price}. Listed by ${p.agent.agency}.` : "Property details in Nairobi, Kenya." },
+        { property: "og:title", content: p ? `${p.title} in ${p.location} · SpaCfy` : "Nairobi Property · SpaCfy" },
+        { property: "og:description", content: p ? `Explore this ${p.subType.toLowerCase()} in ${p.location}, Nairobi, Kenya.` : "Explore property listings in Nairobi, Kenya." },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
       ],
     };
   },
@@ -288,6 +292,14 @@ function PropertyPage() {
                       );
                     })}
                   </div>
+                </div>
+                <div className="md:col-span-3">
+                  <h3 className="mb-3 font-display text-lg">Location map</h3>
+                  <GoogleMapEmbed
+                    location={`${p.location}, ${p.country}`}
+                    title={`${p.title} location in ${p.location}`}
+                    className="h-72"
+                  />
                 </div>
               </div>
             )}

@@ -2,8 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { TopNav } from "@/components/TopNav";
 import { PropertyCard } from "@/components/PropertyCard";
-import { getMarketArea, marketAreas, marketProperties } from "@/lib/properties";
-import { Search, SlidersHorizontal, Sparkles, MapPin } from "lucide-react";
+import { marketAreas, marketProperties } from "@/lib/properties";
+import { getMarketArea } from "@/lib/market-scope";
+import { GoogleMapEmbed } from "@/components/GoogleMapEmbed";
+import { List, MapPin, Search, SlidersHorizontal, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/search")({
@@ -25,6 +27,7 @@ const smart = ["Family-friendly near Kilimani", "High yield commercial", "Urban 
 function SearchPage() {
   const [q, setQ] = useState("");
   const [selectedArea, setSelectedArea] = useState("All Nairobi");
+  const [showMap, setShowMap] = useState(false);
   const filtered = useMemo(
     () => marketProperties.filter((p) => {
       const matchesArea = selectedArea === "All Nairobi" || getMarketArea(p.location) === selectedArea;
@@ -93,42 +96,29 @@ function SearchPage() {
           </div>
         </div>
 
+        <div className="mb-3 flex gap-2 lg:hidden" role="group" aria-label="Search view">
+          <Button type="button" size="sm" variant={!showMap ? "default" : "outline"} onClick={() => setShowMap(false)}>
+            <List className="size-4" /> Listings
+          </Button>
+          <Button type="button" size="sm" variant={showMap ? "default" : "outline"} onClick={() => setShowMap(true)}>
+            <MapPin className="size-4" /> Map
+          </Button>
+        </div>
+
         <div className="grid lg:grid-cols-[1fr_420px] gap-6 mt-6">
-          <section>
+          <section className={showMap ? "hidden lg:block" : ""}>
             <div className="text-sm text-muted-foreground mb-3">{filtered.length} properties · {selectedArea === "All Nairobi" ? "Nairobi, Kenya" : `${selectedArea}, Nairobi`}</div>
             <div className="grid sm:grid-cols-2 gap-4">
               {filtered.map((p) => <PropertyCard key={p.id} p={p} />)}
             </div>
           </section>
 
-          <aside className="hidden lg:block sticky top-44 self-start h-[calc(100vh-12rem)] rounded-3xl border border-border/60 overflow-hidden shadow-card">
-            <div className="relative size-full" style={{ background: "radial-gradient(circle at 30% 40%, oklch(0.25 0.12 280), oklch(0.12 0.04 280))" }}>
-              {/* fake map grid */}
-              <svg className="absolute inset-0 size-full opacity-30" viewBox="0 0 400 600" preserveAspectRatio="none">
-                {Array.from({ length: 20 }).map((_, i) => (
-                  <line key={`h${i}`} x1="0" x2="400" y1={i * 30} y2={i * 30} stroke="oklch(0.6 0.22 280)" strokeOpacity="0.15" />
-                ))}
-                {Array.from({ length: 14 }).map((_, i) => (
-                  <line key={`v${i}`} x1={i * 30} x2={i * 30} y1="0" y2="600" stroke="oklch(0.6 0.22 280)" strokeOpacity="0.15" />
-                ))}
-                <path d="M0 320 Q 100 280 200 340 T 400 300" stroke="oklch(0.7 0.2 285)" strokeWidth="2" fill="none" opacity="0.6" />
-                <path d="M60 0 L 80 600" stroke="oklch(0.7 0.2 285)" strokeWidth="1.5" fill="none" opacity="0.4" />
-              </svg>
-              {filtered.slice(0, 6).map((p, i) => (
-                <div
-                  key={p.id}
-                  className="absolute"
-                  style={{ left: `${15 + (i * 13) % 70}%`, top: `${20 + (i * 17) % 60}%` }}
-                >
-                  <div className="px-2.5 py-1 rounded-full bg-[image:var(--gradient-indigo)] text-primary-foreground text-xs font-medium shadow-glow flex items-center gap-1 hover:scale-105 transition cursor-pointer">
-                    <MapPin className="size-3" /> {p.price}
-                  </div>
-                </div>
-              ))}
-              <div className="absolute bottom-4 left-4 right-4 glass rounded-2xl p-3 text-xs text-muted-foreground">
-                Nairobi, Kenya · select an area to narrow listings
-              </div>
-            </div>
+          <aside className={`${showMap ? "block" : "hidden"} lg:sticky lg:top-44 lg:block lg:self-start h-[45vh] min-h-80 lg:h-[calc(100vh-12rem)]`}>
+            <GoogleMapEmbed
+              location={selectedArea === "All Nairobi" ? "Nairobi, Kenya" : `${selectedArea}, Nairobi, Kenya`}
+              title={`${selectedArea === "All Nairobi" ? "Nairobi" : selectedArea} property map`}
+              className="h-full"
+            />
           </aside>
         </div>
       </main>

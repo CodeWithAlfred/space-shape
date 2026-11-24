@@ -1,4 +1,5 @@
-import { describe, expect, test } from "bun:test";
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
 import { filterToCurrentMarket, listMarketAreas } from "./market-scope";
 
 const sampleListings = [
@@ -9,14 +10,14 @@ const sampleListings = [
 ];
 
 describe("Nairobi market scope", () => {
-  test("keeps property discovery limited to Nairobi, Kenya", () => {
-    expect(filterToCurrentMarket(sampleListings).map((listing) => listing.id)).toEqual([
+  it("keeps property discovery limited to Nairobi, Kenya", () => {
+    assert.deepEqual(filterToCurrentMarket(sampleListings).map((listing) => listing.id), [
       "kilimani",
       "westlands",
     ]);
   });
 
-  test("offers neighborhood filters only from Nairobi listings", () => {
-    expect(listMarketAreas(sampleListings)).toEqual(["Kilimani", "Westlands"]);
+  it("offers neighborhood filters only from Nairobi listings", () => {
+    assert.deepEqual(listMarketAreas(sampleListings), ["Kilimani", "Westlands"]);
   });
 });
