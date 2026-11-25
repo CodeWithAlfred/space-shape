@@ -9,7 +9,16 @@ import { StatePanel } from "@/components/StatePanel";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/profile")({
-  head: () => ({ meta: [{ title: "Your profile — SpaCfy" }] }),
+  head: () => ({
+    meta: [
+      { title: "Your SpaCfy Profile · Nairobi Property Community" },
+      { name: "description", content: "Manage your real-estate profile, interests, agency, and Nairobi property listings." },
+      { property: "og:title", content: "Your SpaCfy Profile" },
+      { property: "og:description", content: "Your professional profile and property interests on SpaCfy." },
+      { property: "og:type", content: "profile" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: ProfilePage,
 });
 

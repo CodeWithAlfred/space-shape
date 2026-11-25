@@ -17,6 +17,10 @@ export const Route = createFileRoute("/agency/$slug")({
       meta: [
         { title: a ? `${a.agency} · SpaCfy` : "Agency · SpaCfy" },
         { name: "description", content: a?.about ?? "Real-estate agency profile on SpaCfy" },
+        { property: "og:title", content: a ? `${a.agency} · SpaCfy` : "Agency Profile · SpaCfy" },
+        { property: "og:description", content: a?.about ?? "Explore Nairobi real-estate professionals on SpaCfy." },
+        { property: "og:type", content: "profile" },
+        { name: "twitter:card", content: "summary" },
       ],
     };
   },

@@ -8,7 +8,16 @@ import { supabase } from "@/integrations/supabase/client";
 import { StatePanel } from "@/components/StatePanel";
 
 export const Route = createFileRoute("/inbox/$userId")({
-  head: () => ({ meta: [{ title: "Conversation — SpaCfy" }] }),
+  head: () => ({
+    meta: [
+      { title: "Property Conversation · SpaCfy" },
+      { name: "description", content: "Continue a private property conversation on SpaCfy." },
+      { property: "og:title", content: "Property Conversation · SpaCfy" },
+      { property: "og:description", content: "Private real-estate messages on SpaCfy." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: Thread,
 });
 

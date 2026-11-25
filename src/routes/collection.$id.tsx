@@ -9,7 +9,16 @@ import { StatePanel } from "@/components/StatePanel";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/collection/$id")({
-  head: () => ({ meta: [{ title: "Collection — SpaCfy" }] }),
+  head: () => ({
+    meta: [
+      { title: "Nairobi Property Collection · SpaCfy" },
+      { name: "description", content: "Explore a curated collection of Nairobi property listings on SpaCfy." },
+      { property: "og:title", content: "Nairobi Property Collection · SpaCfy" },
+      { property: "og:description", content: "A saved collection of real-estate ideas on SpaCfy." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: CollectionPage,
 });
 

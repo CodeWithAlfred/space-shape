@@ -8,7 +8,16 @@ import { StatePanel } from "@/components/StatePanel";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/inbox")({
-  head: () => ({ meta: [{ title: "Inbox — SpaCfy" }] }),
+  head: () => ({
+    meta: [
+      { title: "Property Messages · SpaCfy" },
+      { name: "description", content: "Manage your property conversations with agents and other SpaCfy members." },
+      { property: "og:title", content: "Property Messages · SpaCfy" },
+      { property: "og:description", content: "Your real-estate conversations on SpaCfy." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: InboxPage,
 });
 

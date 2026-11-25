@@ -10,7 +10,16 @@ import { StatePanel } from "@/components/StatePanel";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/viewings")({
-  head: () => ({ meta: [{ title: "Your tours — SpaCfy" }] }),
+  head: () => ({
+    meta: [
+      { title: "Your Nairobi Property Tours · SpaCfy" },
+      { name: "description", content: "Review and manage your upcoming property tours in Nairobi, Kenya." },
+      { property: "og:title", content: "Your Nairobi Property Tours · SpaCfy" },
+      { property: "og:description", content: "Keep track of property viewings in Nairobi." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: ViewingsPage,
 });
 

@@ -10,7 +10,16 @@ import { StatePanel } from "@/components/StatePanel";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/saved")({
-  head: () => ({ meta: [{ title: "Saved — SpaCfy" }] }),
+  head: () => ({
+    meta: [
+      { title: "Saved Nairobi Properties · SpaCfy" },
+      { name: "description", content: "Organize the Nairobi properties you have saved into collections." },
+      { property: "og:title", content: "Saved Nairobi Properties · SpaCfy" },
+      { property: "og:description", content: "Your saved property ideas and collections on SpaCfy." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: SavedPage,
 });
 
