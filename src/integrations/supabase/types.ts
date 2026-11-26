@@ -342,7 +342,87 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      public_follows: {
+        Row: {
+          followee_id: string | null
+          follower_id: string | null
+        }
+        Insert: {
+          followee_id?: string | null
+          follower_id?: string | null
+        }
+        Update: {
+          followee_id?: string | null
+          follower_id?: string | null
+        }
+        Relationships: []
+      }
+      public_listing_comments: {
+        Row: {
+          author_id: string | null
+          body: string | null
+          created_at: string | null
+          id: string | null
+          listing_id: string | null
+        }
+        Insert: {
+          author_id?: string | null
+          body?: string | null
+          created_at?: string | null
+          id?: string | null
+          listing_id?: string | null
+        }
+        Update: {
+          author_id?: string | null
+          body?: string | null
+          created_at?: string | null
+          id?: string | null
+          listing_id?: string | null
+        }
+        Relationships: []
+      }
+      public_profiles: {
+        Row: {
+          agency_name: string | null
+          agency_slug: string | null
+          avatar_url: string | null
+          bio: string | null
+          career: string | null
+          full_name: string | null
+          headline: string | null
+          id: string | null
+          location: string | null
+          username: string | null
+          website: string | null
+        }
+        Insert: {
+          agency_name?: string | null
+          agency_slug?: string | null
+          avatar_url?: string | null
+          bio?: string | null
+          career?: string | null
+          full_name?: string | null
+          headline?: string | null
+          id?: string | null
+          location?: string | null
+          username?: string | null
+          website?: string | null
+        }
+        Update: {
+          agency_name?: string | null
+          agency_slug?: string | null
+          avatar_url?: string | null
+          bio?: string | null
+          career?: string | null
+          full_name?: string | null
+          headline?: string | null
+          id?: string | null
+          location?: string | null
+          username?: string | null
+          website?: string | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       [_ in never]: never

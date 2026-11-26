@@ -45,7 +45,7 @@ function InboxPage() {
     setMessages(msgs);
     const ids = Array.from(new Set(msgs.flatMap((m) => [m.sender_id, m.recipient_id]).filter((i) => i !== user.id)));
     if (ids.length) {
-      const { data: ps } = await supabase.from("profiles").select("id, full_name, avatar_url").in("id", ids);
+      const { data: ps } = await supabase.from("public_profiles").select("id, full_name, avatar_url").in("id", ids);
       const map: Record<string, Profile> = {};
       (ps as Profile[] ?? []).forEach((p) => { map[p.id] = p; });
       setProfiles(map);

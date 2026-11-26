@@ -2,3 +2,4 @@
 
 - Keep the supported-market boundary in the shared `src/lib/market-scope.ts` helper and reuse it across discovery and property lookups so geographic filtering stays consistent.
 - Use Google Maps Embed for location previews while listings store neighborhood names rather than verified coordinates, so the app never invents property pin positions.
+- Keep public profile, follow, and comment reads on explicitly curated views; direct table reads remain owner/participant-scoped to limit exposed fields without closing public discovery.

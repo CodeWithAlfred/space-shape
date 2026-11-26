@@ -38,7 +38,7 @@ function Thread() {
   async function load() {
     if (!user) return;
     const [{ data: p }, { data: m }] = await Promise.all([
-      supabase.from("profiles").select("id, full_name, avatar_url, headline").eq("id", otherId).maybeSingle(),
+      supabase.from("public_profiles").select("id, full_name, avatar_url, headline").eq("id", otherId).maybeSingle(),
       supabase.from("direct_messages").select("*")
         .or(`and(sender_id.eq.${user.id},recipient_id.eq.${otherId}),and(sender_id.eq.${otherId},recipient_id.eq.${user.id})`)
         .order("created_at", { ascending: true }),
