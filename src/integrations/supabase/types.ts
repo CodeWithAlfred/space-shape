@@ -163,47 +163,74 @@ export type Database = {
       }
       listings: {
         Row: {
+          amenities: string[]
+          area_unit: string | null
+          bathrooms: number | null
+          bedrooms: number | null
           cover_url: string | null
           created_at: string
           currency: string
           description: string | null
+          floor_area: number | null
+          gallery_urls: string[]
           id: string
           listing_type: string
           location: string | null
+          neighborhood: string | null
           owner_id: string
           price: number | null
+          property_subtype: string | null
           property_type: string
           status: string
+          subcounty: string | null
           title: string
           updated_at: string
         }
         Insert: {
+          amenities?: string[]
+          area_unit?: string | null
+          bathrooms?: number | null
+          bedrooms?: number | null
           cover_url?: string | null
           created_at?: string
           currency?: string
           description?: string | null
+          floor_area?: number | null
+          gallery_urls?: string[]
           id?: string
           listing_type?: string
           location?: string | null
+          neighborhood?: string | null
           owner_id: string
           price?: number | null
+          property_subtype?: string | null
           property_type: string
           status?: string
+          subcounty?: string | null
           title: string
           updated_at?: string
         }
         Update: {
+          amenities?: string[]
+          area_unit?: string | null
+          bathrooms?: number | null
+          bedrooms?: number | null
           cover_url?: string | null
           created_at?: string
           currency?: string
           description?: string | null
+          floor_area?: number | null
+          gallery_urls?: string[]
           id?: string
           listing_type?: string
           location?: string | null
+          neighborhood?: string | null
           owner_id?: string
           price?: number | null
+          property_subtype?: string | null
           property_type?: string
           status?: string
+          subcounty?: string | null
           title?: string
           updated_at?: string
         }

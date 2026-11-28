@@ -8,6 +8,20 @@
       "when": 1795682400058,
       "tag": "0000_limit_public_profile_and_interaction_data",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795893955534,
+      "tag": "0001_enhance_listing_submission",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795894054388,
+      "tag": "0002_harden_listing_submission_validation",
+      "breakpoints": true
     }
   ]
 }
