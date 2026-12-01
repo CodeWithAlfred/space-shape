@@ -4,6 +4,26 @@ export const CURRENT_MARKET = {
   label: "Nairobi, Kenya",
 } as const;
 
+export const marketSubcounties = [
+  "Dagoretti North",
+  "Dagoretti South",
+  "Embakasi Central",
+  "Embakasi East",
+  "Embakasi North",
+  "Embakasi South",
+  "Embakasi West",
+  "Kamukunji",
+  "Kasarani",
+  "Kibra",
+  "Lang'ata",
+  "Makadara",
+  "Mathare",
+  "Roysambu",
+  "Ruaraka",
+  "Starehe",
+  "Westlands",
+] as const;
+
 type LocatedItem = {
   city: string;
   country: string;

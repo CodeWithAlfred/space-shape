@@ -14,6 +14,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as FypRouteImport } from './routes/fyp'
 import { Route as InboxRouteImport } from './routes/inbox'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
+import { Route as PostListingRouteImport } from './routes/post-listing'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as SavedRouteImport } from './routes/saved'
 import { Route as SearchRouteImport } from './routes/search'
@@ -46,6 +47,11 @@ const InboxRoute = InboxRouteImport.update({
 const OnboardingRoute = OnboardingRouteImport.update({
   id: '/onboarding',
   path: '/onboarding',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PostListingRoute = PostListingRouteImport.update({
+  id: '/post-listing',
+  path: '/post-listing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProfileRoute = ProfileRouteImport.update({
@@ -95,6 +101,7 @@ export interface FileRoutesByFullPath {
   '/fyp': typeof FypRoute
   '/inbox': typeof InboxRouteWithChildren
   '/onboarding': typeof OnboardingRoute
+  '/post-listing': typeof PostListingRoute
   '/profile': typeof ProfileRoute
   '/saved': typeof SavedRoute
   '/search': typeof SearchRoute
@@ -110,6 +117,7 @@ export interface FileRoutesByTo {
   '/fyp': typeof FypRoute
   '/inbox': typeof InboxRouteWithChildren
   '/onboarding': typeof OnboardingRoute
+  '/post-listing': typeof PostListingRoute
   '/profile': typeof ProfileRoute
   '/saved': typeof SavedRoute
   '/search': typeof SearchRoute
@@ -126,6 +134,7 @@ export interface FileRoutesById {
   '/fyp': typeof FypRoute
   '/inbox': typeof InboxRouteWithChildren
   '/onboarding': typeof OnboardingRoute
+  '/post-listing': typeof PostListingRoute
   '/profile': typeof ProfileRoute
   '/saved': typeof SavedRoute
   '/search': typeof SearchRoute
@@ -143,6 +152,7 @@ export interface FileRouteTypes {
     | '/fyp'
     | '/inbox'
     | '/onboarding'
+    | '/post-listing'
     | '/profile'
     | '/saved'
     | '/search'
@@ -158,6 +168,7 @@ export interface FileRouteTypes {
     | '/fyp'
     | '/inbox'
     | '/onboarding'
+    | '/post-listing'
     | '/profile'
     | '/saved'
     | '/search'
@@ -173,6 +184,7 @@ export interface FileRouteTypes {
     | '/fyp'
     | '/inbox'
     | '/onboarding'
+    | '/post-listing'
     | '/profile'
     | '/saved'
     | '/search'
@@ -189,6 +201,7 @@ export interface RootRouteChildren {
   FypRoute: typeof FypRoute
   InboxRoute: typeof InboxRouteWithChildren
   OnboardingRoute: typeof OnboardingRoute
+  PostListingRoute: typeof PostListingRoute
   ProfileRoute: typeof ProfileRoute
   SavedRoute: typeof SavedRoute
   SearchRoute: typeof SearchRoute
@@ -233,6 +246,13 @@ declare module '@tanstack/react-router' {
       path: '/onboarding'
       fullPath: '/onboarding'
       preLoaderRoute: typeof OnboardingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/post-listing': {
+      id: '/post-listing'
+      path: '/post-listing'
+      fullPath: '/post-listing'
+      preLoaderRoute: typeof PostListingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/profile': {
@@ -310,6 +330,7 @@ const rootRouteChildren: RootRouteChildren = {
   FypRoute: FypRoute,
   InboxRoute: InboxRouteWithChildren,
   OnboardingRoute: OnboardingRoute,
+  PostListingRoute: PostListingRoute,
   ProfileRoute: ProfileRoute,
   SavedRoute: SavedRoute,
   SearchRoute: SearchRoute,

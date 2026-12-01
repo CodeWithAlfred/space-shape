@@ -12,6 +12,7 @@ import {
   Calendar,
   Menu,
   X,
+  Plus,
 } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 
@@ -70,6 +71,12 @@ export function TopNav() {
             </nav>
 
             <div className="ml-auto flex items-center gap-3">
+              <Link
+                to={user ? "/post-listing" : "/auth"}
+                className="inline-flex h-9 items-center gap-2 rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+              >
+                <Plus className="size-4" /> Post a listing
+              </Link>
               <button
                 className="relative size-9 grid place-items-center rounded-full border border-border text-foreground hover:bg-secondary transition-colors duration-300"
                 aria-label="Notifications"
@@ -161,6 +168,13 @@ export function TopNav() {
               </Link>
             );
           })}
+
+          <Link
+            to={user ? "/post-listing" : "/auth"}
+            className="flex h-11 items-center gap-2.5 rounded-2xl bg-primary px-3 text-sm font-medium text-primary-foreground"
+          >
+            <Plus className="size-4" /> Post a listing
+          </Link>
 
           <div className="my-2 h-px bg-border" />
 

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { filterToCurrentMarket, listMarketAreas } from "./market-scope";
+import { filterToCurrentMarket, listMarketAreas, marketSubcounties } from "./market-scope";
 
 const sampleListings = [
   { id: "kilimani", city: "Nairobi", country: "Kenya", location: "Kilimani, Nairobi" },
@@ -19,5 +19,12 @@ describe("Nairobi market scope", () => {
 
   it("offers neighborhood filters only from Nairobi listings", () => {
     assert.deepEqual(listMarketAreas(sampleListings), ["Kilimani", "Westlands"]);
+  });
+
+  it("offers all 17 Nairobi sub-counties for listing locations", () => {
+    assert.equal(marketSubcounties.length, 17);
+    assert.ok(marketSubcounties.includes("Westlands"));
+    assert.ok(marketSubcounties.includes("Embakasi East"));
+    assert.ok(marketSubcounties.includes("Lang'ata"));
   });
 });
