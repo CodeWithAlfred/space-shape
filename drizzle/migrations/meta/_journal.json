@@ -22,6 +22,13 @@
       "when": 1795894054388,
       "tag": "0002_harden_listing_submission_validation",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796297565118,
+      "tag": "0003_threaded_listing_comments",
+      "breakpoints": true
     }
   ]
 }

@@ -25,6 +25,7 @@ export type Database = {
           slug: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -60,6 +61,7 @@ export type Database = {
           requester_id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           agent_email?: string | null
           agent_name?: string | null
@@ -96,6 +98,7 @@ export type Database = {
           recipient_id: string
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -122,6 +125,7 @@ export type Database = {
           followee_id: string
           follower_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           followee_id: string
@@ -141,14 +145,17 @@ export type Database = {
           created_at: string
           id: string
           listing_id: string
+          parent_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           body: string
           created_at?: string
           id?: string
           listing_id: string
+          parent_id?: string | null
           updated_at?: string
         }
         Update: {
@@ -157,9 +164,25 @@ export type Database = {
           created_at?: string
           id?: string
           listing_id?: string
+          parent_id?: string | null
           updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "listing_comments_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "listing_comments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "listing_comments_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "public_listing_comments"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       listings: {
         Row: {
@@ -186,6 +209,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amenities?: string[]
           area_unit?: string | null
@@ -255,6 +279,7 @@ export type Database = {
           username: string | null
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           agency_name?: string | null
           agency_slug?: string | null
@@ -302,6 +327,7 @@ export type Database = {
           note: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           collection_id?: string | null
           created_at?: string
@@ -341,6 +367,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -374,6 +401,7 @@ export type Database = {
           followee_id: string | null
           follower_id: string | null
         }
+        ComputedFields: never
         Insert: {
           followee_id?: string | null
           follower_id?: string | null
@@ -391,13 +419,16 @@ export type Database = {
           created_at: string | null
           id: string | null
           listing_id: string | null
+          parent_id: string | null
         }
+        ComputedFields: never
         Insert: {
           author_id?: string | null
           body?: string | null
           created_at?: string | null
           id?: string | null
           listing_id?: string | null
+          parent_id?: string | null
         }
         Update: {
           author_id?: string | null
@@ -405,8 +436,24 @@ export type Database = {
           created_at?: string | null
           id?: string | null
           listing_id?: string | null
+          parent_id?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "listing_comments_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "listing_comments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "listing_comments_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "public_listing_comments"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       public_profiles: {
         Row: {
@@ -422,6 +469,7 @@ export type Database = {
           username: string | null
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           agency_name?: string | null
           agency_slug?: string | null
