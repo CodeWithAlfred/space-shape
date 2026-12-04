@@ -29,6 +29,13 @@
       "when": 1796297565118,
       "tag": "0003_threaded_listing_comments",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796360642287,
+      "tag": "0004_limit_comment_mutations_to_authors",
+      "breakpoints": true
     }
   ]
 }
