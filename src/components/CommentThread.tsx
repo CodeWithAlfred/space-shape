@@ -4,7 +4,6 @@ import { Link } from "@tanstack/react-router";
 import { CornerDownRight, MessageCircle, Pencil, Send, Trash2, X } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
-import { StatePanel } from "@/components/StatePanel";
 import { Button } from "@/components/ui/button";
 
 type CommentNode = {
@@ -329,12 +328,12 @@ export function CommentThread({ listingId }: { listingId: string }) {
 
       <div className="space-y-4">
         {comments.length === 0 ? (
-          <StatePanel
-            compact
-            icon={MessageCircle}
-            title="No questions yet"
-            description="Start the conversation by asking about this property."
-          />
+          <div className="py-6 text-center">
+            <p className="text-sm font-medium">No questions yet</p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Start the conversation by asking about this property.
+            </p>
+          </div>
         ) : (
           comments.map((comment) => renderComment(comment))
         )}
