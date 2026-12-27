@@ -1,0 +1,29 @@
+{
+  "_note": "Development data only. Rates and coordinates are placeholders; production reference data comes from import jobs (ISO 4217, GeoNames, OpenStreetMap).",
+  "currencies": [
+    {"code": "USD", "name": "US dollar", "minor_unit": 2},
+    {"code": "KES", "name": "Kenyan shilling", "minor_unit": 2}
+  ],
+  "fx_rates": [
+    {"currency": "KES", "as_of": "2026-01-01", "usd_per_unit": "0.00775"}
+  ],
+  "markets": [
+    {
+      "country_code": "KE",
+      "name": "Kenya",
+      "default_currency": "KES",
+      "default_locale": "en",
+      "supported_locales": ["en", "sw"],
+      "area_unit": "m2",
+      "listing_kinds": ["sale", "rent", "lease"],
+      "status": "beta",
+      "config": {"required_listing_fields": ["title", "price", "place"]}
+    }
+  ],
+  "places": [
+    {"key": "ke", "parent": null, "country_code": "KE", "kind": "country", "slug": "kenya", "names": {"en": "Kenya"}, "lat": 0.0236, "lng": 37.9062},
+    {"key": "nairobi", "parent": "ke", "country_code": "KE", "kind": "city", "slug": "nairobi", "names": {"en": "Nairobi"}, "lat": -1.2921, "lng": 36.8219},
+    {"key": "westlands", "parent": "nairobi", "country_code": "KE", "kind": "district", "slug": "westlands", "names": {"en": "Westlands"}, "lat": -1.2670, "lng": 36.8110},
+    {"key": "kilimani", "parent": "nairobi", "country_code": "KE", "kind": "district", "slug": "kilimani", "names": {"en": "Kilimani"}, "lat": -1.2900, "lng": 36.7850}
+  ]
+}

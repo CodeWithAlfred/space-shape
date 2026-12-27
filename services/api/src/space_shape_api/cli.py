@@ -1,0 +1,81 @@
+"""Operational commands: load development reference data, grant staff access, export OpenAPI."""
+
+import argparse
+import asyncio
+import json
+import sys
+import uuid
+from datetime import date
+from decimal import Decimal
+from pathlib import Path
+
+from sqlalchemy.dialects.postgresql import insert
+
+from space_shape_api.config import get_settings
+from space_shape_api.db import get_sessionmaker
+from space_shape_api.modules.identity.models import Profile
+from space_shape_api.modules.reference.models import Currency, FxRate, Market, Place
+
+_NAMESPACE = uuid.UUID("6f1c2a54-0d8e-4b57-9a53-2f6e0a1d7c10")
+
+
+async def seed_dev(directory: Path) -> None:
+    settings = get_settings()
+    if settings.environment in ("staging", "production"):
+        raise SystemExit("seed-dev only runs in local and test environments")
+    data = json.loads((directory / "reference.json").read_text())
+    async with get_sessionmaker()() as session:
+        for row in data["currencies"]:
+            await session.execute(insert(Currency).values(**row).on_conflict_do_nothing())
+        for row in data["markets"]:
+            await session.execute(insert(Market).values(**row).on_conflict_do_nothing())
+        for row in data["fx_rates"]:
+            values = {
+                "currency": row["currency"],
+                "as_of": date.fromisoformat(row["as_of"]),
+                "usd_per_unit": Decimal(row["usd_per_unit"]),
+            }
+            await session.execute(insert(FxRate).values(**values).on_conflict_do_nothing())
+        ids = {p["key"]: uuid.uuid5(_NAMESPACE, p["key"]) for p in data["places"]}
+        for place in data["places"]:  # parents are listed before their children
+            values = {k: v for k, v in place.items() if k not in ("key", "parent")}
+            values["id"] = ids[place["key"]]
+            values["parent_id"] = ids[place["parent"]] if place["parent"] else None
+            await session.execute(insert(Place).values(**values).on_conflict_do_nothing())
+        await session.commit()
+    print(f"seeded {len(data['places'])} places and {len(data['markets'])} market(s)")
+
+
+async def grant_staff(user_id: uuid.UUID) -> None:
+    async with get_sessionmaker()() as session:
+        await session.execute(
+            insert(Profile)
+            .values(id=user_id, is_staff=True)
+            .on_conflict_do_update(index_elements=[Profile.id], set_={"is_staff": True})
+        )
+        await session.commit()
+    print(f"{user_id} is now platform staff")
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(prog="space-api")
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("seed-dev", help="load development reference data")
+    staff = sub.add_parser("grant-staff", help="mark a user as platform staff")
+    staff.add_argument("user_id", type=uuid.UUID)
+    sub.add_parser("openapi", help="print the OpenAPI document")
+    args = parser.parse_args(argv)
+
+    if args.command == "seed-dev":
+        asyncio.run(seed_dev(Path(get_settings().seed_dir)))
+    elif args.command == "grant-staff":
+        asyncio.run(grant_staff(args.user_id))
+    else:
+        from space_shape_api.main import app
+
+        json.dump(app.openapi(), sys.stdout, indent=2)
+        sys.stdout.write("\n")
+
+
+if __name__ == "__main__":
+    main()

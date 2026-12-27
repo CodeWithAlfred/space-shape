@@ -1,0 +1,43 @@
+# Local development environment for the backend.
+#   docker compose up --build        start database and API (migrations run on start)
+#   docker compose run --rm api space-api seed-dev      load development reference data
+name: space-shape
+
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: space
+      POSTGRES_PASSWORD: space
+      POSTGRES_DB: space_shape
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U space -d space_shape"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: ./services/api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPACE_ENVIRONMENT: local
+      SPACE_DATABASE_URL: postgresql+asyncpg://space:space@db:5432/space_shape
+      SPACE_JWT_SECRET: ${SPACE_JWT_SECRET:-change-me-local-only-change-me-local-only}
+      SPACE_CORS_ORIGINS: '["http://localhost:3000","http://localhost:5173"]'
+      PYTHONPATH: /app/src
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./services/api/src:/app/src
+    command: >
+      sh -c "alembic upgrade head &&
+             uvicorn space_shape_api.main:app --host 0.0.0.0 --port 8000 --reload"
+
+volumes:
+  pgdata:
