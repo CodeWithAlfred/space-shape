@@ -3,7 +3,7 @@ from datetime import UTC, date, datetime, timedelta
 from decimal import ROUND_HALF_UP, Decimal
 from typing import Any
 
-from sqlalchemy import exists, select
+from sqlalchemy import exists, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from space_shape_api.config import get_settings
@@ -30,6 +30,7 @@ from space_shape_api.modules.listings.schemas import (
     LocationIn,
     PriceIn,
 )
+from space_shape_api.modules.media.models import ListingMedia
 from space_shape_api.modules.reference.models import Currency, FxRate, Market, Place
 from space_shape_api.outbox import emit
 from space_shape_api.slugs import slugify
@@ -375,7 +376,10 @@ async def _is_trusted(session: AsyncSession, listing: Listing) -> bool:
 
 
 def missing_fields(
-    listing: Listing, translation: ListingTranslation | None, required: list[str] | tuple[str, ...]
+    listing: Listing,
+    translation: ListingTranslation | None,
+    required: list[str] | tuple[str, ...],
+    photos: int = 0,
 ) -> list[str]:
     present: dict[str, Any] = {
         "title": translation.title if translation else None,
@@ -385,6 +389,7 @@ def missing_fields(
         "area": listing.area_m2,
         "bedrooms": listing.bedrooms,
         "location": listing.exact_lat,
+        "photo": photos,
     }
     return [name for name in required if name in present and not present[name]]
 
@@ -395,7 +400,18 @@ async def submit_listing(session: AsyncSession, owner: Profile, listing: Listing
     market = await session.get(Market, listing.country_code)
     required = (market.config or {}).get("required_listing_fields") if market else None
     translation = await get_translation(session, listing)
-    problems = missing_fields(listing, translation, required or DEFAULT_REQUIRED_FIELDS)
+    photos = await session.scalar(
+        select(func.count())
+        .select_from(ListingMedia)
+        .where(
+            ListingMedia.listing_id == listing.id,
+            ListingMedia.status == "ready",
+            ListingMedia.kind == "photo",
+        )
+    )
+    problems = missing_fields(
+        listing, translation, required or DEFAULT_REQUIRED_FIELDS, photos=photos or 0
+    )
     if problems:
         raise AppError(
             422,

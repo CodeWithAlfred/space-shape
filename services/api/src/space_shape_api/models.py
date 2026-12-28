@@ -7,15 +7,19 @@ from space_shape_api.modules.listings.models import (
     ListingStatusHistory,
     ListingTranslation,
 )
+from space_shape_api.modules.media.models import ListingMedia
 from space_shape_api.modules.reference.models import Currency, FxRate, Market, Place
+from space_shape_api.modules.tours.models import ListingTour, TourProvider
 from space_shape_api.outbox import OutboxEvent
 
 __all__ = [
     "Currency",
     "FxRate",
     "Listing",
+    "ListingMedia",
     "ListingPriceHistory",
     "ListingStatusHistory",
+    "ListingTour",
     "ListingTranslation",
     "Market",
     "OrgMember",
@@ -23,4 +27,5 @@ __all__ = [
     "OutboxEvent",
     "Place",
     "Profile",
+    "TourProvider",
 ]

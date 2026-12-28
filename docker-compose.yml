@@ -1,6 +1,7 @@
 # Local development environment for the backend.
 #   docker compose up --build        start database and API (migrations run on start)
 #   docker compose run --rm api space-api seed-dev      load development reference data
+# The worker processes uploaded images; without it photos stay in the 'uploaded' state.
 name: space-shape
 
 services:
@@ -30,14 +31,35 @@ services:
       SPACE_DATABASE_URL: postgresql+asyncpg://space:space@db:5432/space_shape
       SPACE_JWT_SECRET: ${SPACE_JWT_SECRET:-change-me-local-only-change-me-local-only}
       SPACE_CORS_ORIGINS: '["http://localhost:3000","http://localhost:5173"]'
+      SPACE_STORAGE_LOCAL_DIR: /data/storage
+      SPACE_PUBLIC_BASE_URL: http://localhost:8000
       PYTHONPATH: /app/src
     ports:
       - "8000:8000"
     volumes:
       - ./services/api/src:/app/src
+      - media:/data/storage
     command: >
       sh -c "alembic upgrade head &&
              uvicorn space_shape_api.main:app --host 0.0.0.0 --port 8000 --reload"
 
+  worker:
+    build: ./services/api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPACE_ENVIRONMENT: local
+      SPACE_DATABASE_URL: postgresql+asyncpg://space:space@db:5432/space_shape
+      SPACE_JWT_SECRET: ${SPACE_JWT_SECRET:-change-me-local-only-change-me-local-only}
+      SPACE_STORAGE_LOCAL_DIR: /data/storage
+      SPACE_PUBLIC_BASE_URL: http://localhost:8000
+      PYTHONPATH: /app/src
+    volumes:
+      - ./services/api/src:/app/src
+      - media:/data/storage
+    command: space-api worker
+
 volumes:
   pgdata:
+  media:

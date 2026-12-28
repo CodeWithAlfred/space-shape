@@ -11,10 +11,12 @@ from pathlib import Path
 
 from sqlalchemy.dialects.postgresql import insert
 
+import space_shape_api.models  # noqa: F401  (commands run outside the web app, so load the tables)
 from space_shape_api.config import get_settings
 from space_shape_api.db import get_sessionmaker
 from space_shape_api.modules.identity.models import Profile
 from space_shape_api.modules.reference.models import Currency, FxRate, Market, Place
+from space_shape_api.modules.tours.models import TourProvider
 
 _NAMESPACE = uuid.UUID("6f1c2a54-0d8e-4b57-9a53-2f6e0a1d7c10")
 
@@ -36,6 +38,8 @@ async def seed_dev(directory: Path) -> None:
                 "usd_per_unit": Decimal(row["usd_per_unit"]),
             }
             await session.execute(insert(FxRate).values(**values).on_conflict_do_nothing())
+        for row in data.get("tour_providers", []):
+            await session.execute(insert(TourProvider).values(**row).on_conflict_do_nothing())
         ids = {p["key"]: uuid.uuid5(_NAMESPACE, p["key"]) for p in data["places"]}
         for place in data["places"]:  # parents are listed before their children
             values = {k: v for k, v in place.items() if k not in ("key", "parent")}
@@ -64,12 +68,20 @@ def main(argv: list[str] | None = None) -> None:
     staff = sub.add_parser("grant-staff", help="mark a user as platform staff")
     staff.add_argument("user_id", type=uuid.UUID)
     sub.add_parser("openapi", help="print the OpenAPI document")
+    work = sub.add_parser("worker", help="process background events (media, and more later)")
+    work.add_argument("--once", action="store_true", help="drain pending events and exit")
     args = parser.parse_args(argv)
 
     if args.command == "seed-dev":
         asyncio.run(seed_dev(Path(get_settings().seed_dir)))
     elif args.command == "grant-staff":
         asyncio.run(grant_staff(args.user_id))
+    elif args.command == "worker":
+        from space_shape_api.logging_config import configure_logging
+        from space_shape_api.worker import run_forever, run_once
+
+        configure_logging(get_settings().log_level)
+        asyncio.run(run_once(batch_size=1000) if args.once else run_forever())
     else:
         from space_shape_api.main import app
 

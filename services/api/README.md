@@ -32,6 +32,7 @@ make install && make migrate && make seed && make run
 | `alembic revision --autogenerate -m "..."` | Creates a migration; review it before committing |
 | `space-api grant-staff <user-uuid>` | Marks a user as platform staff (moderator) |
 | `space-api openapi > openapi.json` | Exports the API contract for client generation |
+| `space-api worker` | Runs the background worker (`--once` drains pending events and exits) |
 
 ## Layout
 
@@ -42,6 +43,9 @@ src/space_shape_api/
   modules/identity/    profiles, organizations
   modules/listings/    models, lifecycle rules, service, endpoints
   modules/search/      filters, keyset pagination, geographic search
+  modules/media/       signed uploads, storage, image, panorama and video processing
+  modules/tours/       approved providers and embedded 3D tours and videos
+  worker.py            outbox consumer that runs background jobs
   modules/admin/       moderation queue and decisions
 migrations/            Alembic history (single source of truth for this database)
 seeds/dev/             development reference data, never loaded in staging or production
@@ -57,10 +61,33 @@ tests/                 API tests against a migrated PostGIS database
 - Markets are data: which countries are open, which listing kinds they allow and which fields a listing needs come from the `markets` table.
 - Status changes write history and an outbox event in the same transaction, ready for search, feed and notification workers.
 
+## Photos, 360 panoramas, videos and tours
+
+Clients never send file bytes to the API. Every file kind follows the same flow:
+
+1. `POST /api/v1/listings/{id}/media/uploads` with file names, types, sizes and a `kind` (`photo`, `floorplan`, `panorama` or `video`) returns one signed upload link per file.
+2. The client `PUT`s each file straight to that link (S3 in production, a dev endpoint locally).
+3. `POST /api/v1/listings/{id}/media/{media_id}/complete` checks the object exists and matches what was declared, then queues processing.
+4. The worker (`space-api worker`) processes it. Originals stay under a private prefix and are never served.
+
+| Kind | What the worker does | Public variants |
+| --- | --- | --- |
+| `photo`, `floorplan` | Confirms it really is the declared image type, applies camera rotation, re-encodes (dropping all metadata including GPS), stores a perceptual hash | `thumb`, `medium`, `large` WebP |
+| `panorama` | Same, plus checks it is a 2:1 equirectangular image | `preview`, `standard`, `high` WebP |
+| `video` | Probes with ffprobe, rejects clips that are too long or too large, transcodes to H.264 + AAC MP4 (index first, metadata removed), grabs a poster frame | `720p`, `1080p` (never above the source height), `poster_*` WebP |
+
+Limits are per kind and configurable (`SPACE_MEDIA_MAX_BYTES`, `SPACE_MEDIA_MAX_PER_KIND`, `SPACE_VIDEO_MAX_SECONDS`, and so on). Exact duplicates inside a listing are rejected; near-duplicate images on other listings are flagged for review. HEIC is not accepted yet: convert on the device.
+
+**Walkthroughs.** `PUT /api/v1/listings/{id}/media/{panorama_id}/hotspots` links a panorama to others of the same listing (yaw and pitch in degrees), and `PATCH` on a media item sets a room label and alt text. The public only sees links to panoramas that are ready.
+
+**Embedded 3D tours and hosted videos.** `POST /api/v1/listings/{id}/tours` takes a link from an approved provider (for example Matterport, YouTube or Vimeo). Providers are rows in `tour_providers`, so adding one needs no code. The API accepts only plain https links on an approved host, extracts the tour id, and builds the embed address from the provider's own template, so nothing an agent typed reaches an iframe unchecked. Apps read `GET /api/v1/tour-providers` to build their iframe allowlist (CSP `frame-src`) and should render embeds in sandboxed iframes.
+
+Run the worker next to the API (the `worker` service in `docker-compose.yml`), otherwise files stay in the `uploaded` state. Video processing needs `ffmpeg` on the worker's machine; the Docker image includes it.
+
 ## Configuration
 
 All settings use the `SPACE_` prefix (see `.env.example`). Staging and production refuse to start with a weak or placeholder `SPACE_JWT_SECRET`.
 
 ## Not built yet
 
-Media uploads, messaging, social feed, saved searches, area data, rate limiting, agent verification documents, and the background workers that consume the outbox. These follow the phases in the architecture document.
+Messaging, social feed, saved searches, area data, rate limiting, agent verification documents, HEIC support, and workers for search and notifications (the worker framework exists and currently handles media). These follow the phases in the architecture document.

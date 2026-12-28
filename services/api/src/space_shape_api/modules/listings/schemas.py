@@ -7,6 +7,8 @@ from typing import Annotated, Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from space_shape_api.modules.listings.models import Listing, ListingTranslation
+from space_shape_api.modules.media.schemas import MediaOut
+from space_shape_api.modules.tours.schemas import TourOut
 
 Slug = Annotated[str, Field(pattern=r"^[a-z][a-z0-9_]{1,39}$")]
 Locale = Annotated[str, Field(pattern=r"^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$")]
@@ -125,12 +127,18 @@ class ListingSummary(BaseModel):
     bathrooms: float | None
     location: LocationOut | None
     published_at: datetime | None
+    cover_url: str | None = None
 
     @classmethod
     def build(
-        cls, listing: Listing, translation: ListingTranslation | None, *, exact: bool = False
+        cls,
+        listing: Listing,
+        translation: ListingTranslation | None,
+        *,
+        exact: bool = False,
+        cover_url: str | None = None,
     ) -> "ListingSummary":
-        return cls(**_common(listing, translation, exact))
+        return cls(**_common(listing, translation, exact), cover_url=cover_url)
 
 
 class ListingOut(ListingSummary):
@@ -145,13 +153,25 @@ class ListingOut(ListingSummary):
     created_at: datetime
     updated_at: datetime
     can_manage: bool
+    media: list[MediaOut] = []
+    tours: list[TourOut] = []
 
     @classmethod
     def build(  # type: ignore[override]
-        cls, listing: Listing, translation: ListingTranslation | None, *, exact: bool = False
+        cls,
+        listing: Listing,
+        translation: ListingTranslation | None,
+        *,
+        exact: bool = False,
+        media: list[MediaOut] | None = None,
+        tours: list[TourOut] | None = None,
     ) -> "ListingOut":
+        media = media or []
         return cls(
             **_common(listing, translation, exact),
+            cover_url=_first_cover(media),
+            media=media,
+            tours=tours or [],
             org_id=listing.org_id,
             owner_id=listing.owner_id if exact else None,
             description=translation.description if translation else None,
@@ -202,3 +222,11 @@ def _common(
         "location": location,
         "published_at": listing.published_at,
     }
+
+
+def _first_cover(media: list[MediaOut]) -> str | None:
+    for item in media:
+        if item.status == "ready" and item.kind == "photo" and item.variants:
+            chosen = item.variants.get("medium") or next(iter(item.variants.values()))
+            return chosen.url
+    return None

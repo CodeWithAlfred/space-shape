@@ -9,6 +9,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from space_shape_api.modules.listings import service as listing_service
 from space_shape_api.modules.listings.models import Listing, ListingTranslation
 from space_shape_api.modules.listings.schemas import ListingSummary
+from space_shape_api.modules.media import service as media_service
+from space_shape_api.modules.media.storage import get_storage
 from space_shape_api.modules.reference.models import Place
 from space_shape_api.modules.search.schemas import SearchParams, SearchResults
 from space_shape_api.pagination import decode_cursor, encode_cursor
@@ -85,9 +87,12 @@ async def search_listings(session: AsyncSession, p: SearchParams) -> SearchResul
     rows = list(await session.scalars(stmt))
     has_more = len(rows) > p.limit
     page = rows[: p.limit]
+    covers = await media_service.cover_urls(session, get_storage(), [x.id for x in page])
     items = [
         ListingSummary.build(
-            listing, await listing_service.get_translation(session, listing, p.locale)
+            listing,
+            await listing_service.get_translation(session, listing, p.locale),
+            cover_url=covers.get(listing.id),
         )
         for listing in page
     ]

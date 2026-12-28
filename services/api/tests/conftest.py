@@ -1,6 +1,8 @@
 import os
+import shutil
 import subprocess
 import sys
+import tempfile
 import uuid
 from collections.abc import AsyncIterator
 from datetime import UTC, datetime, timedelta
@@ -18,6 +20,8 @@ os.environ["SPACE_DATABASE_URL"] = os.environ.get(
 )
 os.environ["SPACE_JWT_SECRET"] = "test-secret-not-for-production-use-0123456789"
 os.environ["SPACE_SEED_DIR"] = str(Path(__file__).parent.parent / "seeds" / "dev")
+STORAGE_DIR = Path(tempfile.mkdtemp(prefix="space-storage-"))
+os.environ["SPACE_STORAGE_LOCAL_DIR"] = str(STORAGE_DIR)
 
 from space_shape_api.cli import seed_dev  # noqa: E402
 from space_shape_api.config import get_settings  # noqa: E402
@@ -39,6 +43,8 @@ async def fresh_data(migrated_database: None) -> AsyncIterator[None]:
         await session.execute(text(f"TRUNCATE {tables} RESTART IDENTITY CASCADE"))
         await session.commit()
     await seed_dev(Path(os.environ["SPACE_SEED_DIR"]))
+    shutil.rmtree(STORAGE_DIR, ignore_errors=True)
+    STORAGE_DIR.mkdir(parents=True, exist_ok=True)
     yield
 
 
@@ -103,3 +109,109 @@ def listing_payload(place: str | None, **overrides: object) -> dict[str, object]
         "location": {"lat": -1.26712, "lng": 36.81132, "precision": "exact"},
     }
     return payload | overrides
+
+
+# ---------------------------------------------------------------- image helpers
+
+
+def make_image(
+    seed: int = 1, size: tuple[int, int] = (800, 600), fmt: str = "JPEG", **save
+) -> bytes:
+    """A picture with enough structure that different seeds look different to a perceptual hash."""
+    import random
+    from io import BytesIO
+
+    from PIL import Image, ImageDraw
+
+    rng = random.Random(seed)
+    image = Image.new("RGB", size, (rng.randrange(256), rng.randrange(256), rng.randrange(256)))
+    draw = ImageDraw.Draw(image)
+    for _ in range(25):
+        x0, y0 = rng.randrange(size[0]), rng.randrange(size[1])
+        x1, y1 = x0 + rng.randrange(20, size[0] // 2), y0 + rng.randrange(20, size[1] // 2)
+        colour = (rng.randrange(256), rng.randrange(256), rng.randrange(256))
+        draw.rectangle([x0, y0, x1, y1], fill=colour)
+    buffer = BytesIO()
+    image.save(buffer, fmt, **save)
+    return buffer.getvalue()
+
+
+async def upload_image(
+    client: AsyncClient,
+    who: "Person",
+    listing_id: str,
+    data: bytes,
+    *,
+    content_type: str = "image/jpeg",
+    filename: str = "photo.jpg",
+    complete: bool = True,
+    kind: str = "photo",
+) -> dict:
+    """Run the whole client flow: request a link, upload to it, mark the upload complete."""
+    requested = await client.post(
+        f"/api/v1/listings/{listing_id}/media/uploads",
+        headers=who.headers,
+        json={
+            "files": [
+                {
+                    "filename": filename,
+                    "content_type": content_type,
+                    "size_bytes": len(data),
+                    "kind": kind,
+                }
+            ]
+        },
+    )
+    assert requested.status_code == 201, requested.text
+    slot = requested.json()["items"][0]
+    sent = await client.put(slot["upload"]["url"], content=data, headers=slot["upload"]["headers"])
+    assert sent.status_code == 204, sent.text
+    if not complete:
+        return slot
+    done = await client.post(
+        f"/api/v1/listings/{listing_id}/media/{slot['media_id']}/complete", headers=who.headers
+    )
+    assert done.status_code == 200, done.text
+    return done.json()
+
+
+def make_panorama(seed: int = 1, size: tuple[int, int] = (2048, 1024), **save) -> bytes:
+    return make_image(seed, size, **save)
+
+
+def make_video(
+    seconds: float = 2,
+    size: tuple[int, int] = (640, 360),
+    *,
+    audio: bool = True,
+    metadata: dict[str, str] | None = None,
+    suffix: str = "mp4",
+    tint: int = 0,
+) -> bytes:
+    """A real, tiny video made with ffmpeg's test sources."""
+    import subprocess
+    import tempfile
+
+    width, height = size
+    with tempfile.TemporaryDirectory() as scratch:
+        out = Path(scratch) / f"clip.{suffix}"
+        command = ["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-y"]
+        command += [
+            "-f",
+            "lavfi",
+            "-i",
+            f"testsrc2=size={width}x{height}:rate=24:duration={seconds}",
+        ]
+        if audio:
+            command += ["-f", "lavfi", "-i", f"sine=frequency=440:duration={seconds}"]
+        command += ["-vf", f"hue=h={tint}", "-pix_fmt", "yuv420p"]
+        command += ["-c:v", "libvpx" if suffix == "webm" else "libx264"]
+        if suffix != "webm":
+            command += ["-preset", "ultrafast"]
+        if audio:
+            command += ["-c:a", "libvorbis" if suffix == "webm" else "aac", "-shortest"]
+        for key, value in (metadata or {}).items():
+            command += ["-metadata", f"{key}={value}"]
+        command.append(str(out))
+        subprocess.run(command, check=True, capture_output=True)  # noqa: S603
+        return out.read_bytes()

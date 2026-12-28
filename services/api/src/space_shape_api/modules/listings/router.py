@@ -18,6 +18,9 @@ from space_shape_api.modules.listings.schemas import (
     Locale,
     StatusChange,
 )
+from space_shape_api.modules.media import service as media_service
+from space_shape_api.modules.media.storage import get_storage
+from space_shape_api.modules.tours import service as tour_service
 from space_shape_api.security import Principal, get_optional_principal
 
 router = APIRouter(prefix="/listings", tags=["listings"])
@@ -27,7 +30,9 @@ async def _out(
     session: AsyncSession, listing: Listing, *, manager: bool, locale: str | None = None
 ) -> ListingOut:
     translation = await service.get_translation(session, listing, locale)
-    return ListingOut.build(listing, translation, exact=manager)
+    media = await media_service.list_media(session, listing, get_storage(), manager=manager)
+    tours = await tour_service.list_tours(session, listing.id)
+    return ListingOut.build(listing, translation, exact=manager, media=media, tours=tours)
 
 
 @router.post("", response_model=ListingOut, status_code=201)
@@ -53,10 +58,14 @@ async def my_listings(
         .order_by(Listing.updated_at.desc(), Listing.id)
         .limit(limit)
     )
+    listings = list(rows)
+    covers = await media_service.cover_urls(session, get_storage(), [x.id for x in listings])
     result = []
-    for listing in rows:
+    for listing in listings:
         translation = await service.get_translation(session, listing)
-        result.append(ListingSummary.build(listing, translation, exact=True))
+        result.append(
+            ListingSummary.build(listing, translation, exact=True, cover_url=covers.get(listing.id))
+        )
     return result
 
 
