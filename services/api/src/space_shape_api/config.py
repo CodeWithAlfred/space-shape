@@ -53,6 +53,11 @@ class Settings(BaseSettings):
     video_renditions: list[int] = [720, 1080]  # output heights; never enlarged
     video_timeout_seconds: int = 300
     tour_max_per_listing: int = 5
+    message_max_length: int = 4000
+    messaging_messages_per_minute: int = 20
+    messaging_new_conversations_per_day: int = 20
+    saved_searches_per_user: int = 20
+    alert_digest_max_listings: int = 50
     upload_url_ttl_seconds: int = 900
     phash_max_distance: int = 4
     outbox_max_attempts: int = 5

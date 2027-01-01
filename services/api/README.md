@@ -33,6 +33,7 @@ make install && make migrate && make seed && make run
 | `space-api grant-staff <user-uuid>` | Marks a user as platform staff (moderator) |
 | `space-api openapi > openapi.json` | Exports the API contract for client generation |
 | `space-api worker` | Runs the background worker (`--once` drains pending events and exits) |
+| `space-api alerts daily` / `weekly` | Sends saved-search digests; run it from a scheduler (cron or a Kubernetes CronJob) |
 
 ## Layout
 
@@ -45,6 +46,10 @@ src/space_shape_api/
   modules/search/      filters, keyset pagination, geographic search
   modules/media/       signed uploads, storage, image, panorama and video processing
   modules/tours/       approved providers and embedded 3D tours and videos
+  modules/messaging/   inquiries, conversations, blocks
+  modules/notifications/  in-app notifications
+  modules/saved_searches/ saved searches, instant alerts and digests
+  modules/trust/       reports and the staff review queue
   worker.py            outbox consumer that runs background jobs
   modules/admin/       moderation queue and decisions
 migrations/            Alembic history (single source of truth for this database)
@@ -84,10 +89,18 @@ Limits are per kind and configurable (`SPACE_MEDIA_MAX_BYTES`, `SPACE_MEDIA_MAX_
 
 Run the worker next to the API (the `worker` service in `docker-compose.yml`), otherwise files stay in the `uploaded` state. Video processing needs `ffmpeg` on the worker's machine; the Docker image includes it.
 
+## Messaging, notifications, saved searches and reports
+
+- **Inquiries.** `POST /api/v1/listings/{id}/inquiries` starts one thread per person per listing (or adds to it). Only publicly visible listings accept inquiries, and the recipient is always the listing's owner, never something the client names. Threads are read with `/conversations` and `/conversations/{id}/messages`, with unread counts; sending or replying counts as having read the thread.
+- **Blocks and limits.** `POST /blocks` stops messages in both directions and the error is identical whoever blocked, so a block cannot be detected. Messages per minute and new conversations per day are limited (`SPACE_MESSAGING_*`).
+- **Notifications.** Messages and saved-search matches create rows in `notifications` through the outbox worker. Several messages in one thread share one notification with a count. Push and email delivery are not built yet; they will read the same rows.
+- **Saved searches.** `/saved-searches` stores the same filters as `/search/listings`. `instant` searches are checked when a listing is published; `daily` and `weekly` searches are sent by `space-api alerts daily|weekly`. Each listing is announced once per search.
+- **Reports.** `POST /reports` (listing, message or user) checks the reporter can see the target. Staff read and resolve them at `/admin/reports`.
+
 ## Configuration
 
 All settings use the `SPACE_` prefix (see `.env.example`). Staging and production refuse to start with a weak or placeholder `SPACE_JWT_SECRET`.
 
 ## Not built yet
 
-Messaging, social feed, saved searches, area data, rate limiting, agent verification documents, HEIC support, and workers for search and notifications (the worker framework exists and currently handles media). These follow the phases in the architecture document.
+Social feed, area data, push and email delivery, general API rate limiting, agent verification documents, HEIC support, and a search-index worker (the worker framework exists and currently handles media, messages and instant alerts). These follow the phases in the architecture document.

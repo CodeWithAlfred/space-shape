@@ -17,6 +17,8 @@ import space_shape_api.models  # noqa: F401  (a standalone worker must load ever
 from space_shape_api.config import get_settings
 from space_shape_api.db import get_sessionmaker
 from space_shape_api.modules.media.processing import handle_media_uploaded
+from space_shape_api.modules.messaging.handlers import handle_message_created
+from space_shape_api.modules.saved_searches.alerts import handle_listing_published
 from space_shape_api.outbox import OutboxEvent
 
 log = logging.getLogger(__name__)
@@ -25,6 +27,8 @@ Handler = Callable[[AsyncSession, dict[str, Any]], Awaitable[None]]
 
 HANDLERS: dict[str, Handler] = {
     "media.uploaded": handle_media_uploaded,
+    "message.created": handle_message_created,
+    "listing.published": handle_listing_published,
 }
 
 

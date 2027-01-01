@@ -50,6 +50,15 @@ async def seed_dev(directory: Path) -> None:
     print(f"seeded {len(data['places'])} places and {len(data['markets'])} market(s)")
 
 
+async def send_digests(frequency: str) -> None:
+    from space_shape_api.modules.saved_searches.alerts import run_digests
+
+    async with get_sessionmaker()() as session:
+        sent = await run_digests(session, frequency)
+        await session.commit()
+    print(f"sent {sent} {frequency} digest(s)")
+
+
 async def grant_staff(user_id: uuid.UUID) -> None:
     async with get_sessionmaker()() as session:
         await session.execute(
@@ -68,6 +77,8 @@ def main(argv: list[str] | None = None) -> None:
     staff = sub.add_parser("grant-staff", help="mark a user as platform staff")
     staff.add_argument("user_id", type=uuid.UUID)
     sub.add_parser("openapi", help="print the OpenAPI document")
+    digest = sub.add_parser("alerts", help="send saved-search digests (run from a scheduler)")
+    digest.add_argument("frequency", choices=["daily", "weekly"])
     work = sub.add_parser("worker", help="process background events (media, and more later)")
     work.add_argument("--once", action="store_true", help="drain pending events and exit")
     args = parser.parse_args(argv)
@@ -76,6 +87,8 @@ def main(argv: list[str] | None = None) -> None:
         asyncio.run(seed_dev(Path(get_settings().seed_dir)))
     elif args.command == "grant-staff":
         asyncio.run(grant_staff(args.user_id))
+    elif args.command == "alerts":
+        asyncio.run(send_digests(args.frequency))
     elif args.command == "worker":
         from space_shape_api.logging_config import configure_logging
         from space_shape_api.worker import run_forever, run_once

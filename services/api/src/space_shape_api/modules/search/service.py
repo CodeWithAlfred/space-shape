@@ -16,7 +16,7 @@ from space_shape_api.modules.search.schemas import SearchParams, SearchResults
 from space_shape_api.pagination import decode_cursor, encode_cursor
 
 
-def _filters(stmt: Select[Any], p: SearchParams) -> Select[Any]:
+def apply_filters(stmt: Select[Any], p: SearchParams) -> Select[Any]:
     now = datetime.now(UTC)
     stmt = stmt.where(
         Listing.status == "active",
@@ -83,7 +83,7 @@ def _sorted(stmt: Select[Any], p: SearchParams) -> Select[Any]:
 
 
 async def search_listings(session: AsyncSession, p: SearchParams) -> SearchResults:
-    stmt = _sorted(_filters(select(Listing), p), p).limit(p.limit + 1)
+    stmt = _sorted(apply_filters(select(Listing), p), p).limit(p.limit + 1)
     rows = list(await session.scalars(stmt))
     has_more = len(rows) > p.limit
     page = rows[: p.limit]

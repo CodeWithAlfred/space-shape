@@ -215,3 +215,24 @@ def make_video(
         command.append(str(out))
         subprocess.run(command, check=True, capture_output=True)  # noqa: S603
         return out.read_bytes()
+
+
+async def publish_listing(
+    client: AsyncClient, owner: "Person", staff: "Person", **overrides
+) -> str:
+    """Create a listing and take it live, whichever route the owner's trust level requires."""
+    place = await place_id(client)
+    created = await client.post(
+        "/api/v1/listings", headers=owner.headers, json=listing_payload(place, **overrides)
+    )
+    assert created.status_code == 201, created.text
+    listing_id = created.json()["id"]
+    submitted = await client.post(f"/api/v1/listings/{listing_id}/submit", headers=owner.headers)
+    assert submitted.status_code == 200, submitted.text
+    if submitted.json()["status"] == "in_review":
+        await client.post(
+            f"/api/v1/admin/listings/{listing_id}/decision",
+            headers=staff.headers,
+            json={"decision": "approve"},
+        )
+    return listing_id

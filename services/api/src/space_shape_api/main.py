@@ -16,9 +16,14 @@ from space_shape_api.modules.identity.router import router as identity_router
 from space_shape_api.modules.listings.router import router as listings_router
 from space_shape_api.modules.media.dev_router import router as dev_storage_router
 from space_shape_api.modules.media.router import router as media_router
+from space_shape_api.modules.messaging.router import router as messaging_router
+from space_shape_api.modules.notifications.router import router as notifications_router
 from space_shape_api.modules.reference.router import router as reference_router
+from space_shape_api.modules.saved_searches.router import router as saved_searches_router
 from space_shape_api.modules.search.router import router as search_router
 from space_shape_api.modules.tours.router import router as tours_router
+from space_shape_api.modules.trust.router import admin_router as trust_admin_router
+from space_shape_api.modules.trust.router import router as trust_router
 
 _REQUEST_ID = re.compile(r"^[A-Za-z0-9-]{8,64}$")
 _SECURITY_HEADERS = {
@@ -81,6 +86,11 @@ def create_app() -> FastAPI:
         listings_router,
         media_router,
         tours_router,
+        messaging_router,
+        notifications_router,
+        saved_searches_router,
+        trust_router,
+        trust_admin_router,
         search_router,
         admin_router,
     ):
