@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Space Shape",
+    "slug": "p7bc36714c95d406d82a977fbbda6c0b0",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "p7bc36714c95d406d82a977fbbda6c0b0",
+    "platforms": ["ios", "android", "web"],
+    "ios": {
+      "supportsTablet": false,
+      "requireFullScreen": true,
+      "bundleIdentifier": "app.spaceshape.bwbxg4"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "./plugins/lovable-android-min-sdk",
+      "expo-router",
+      "expo-asset",
+      "expo-status-bar",
+      "expo-web-browser",
+      "expo-image",
+      "expo-font"
+    ],
+    "android": {
+      "package": "app.spaceshape.bwbxg4"
+    }
+  }
+}
