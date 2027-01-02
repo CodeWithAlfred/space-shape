@@ -23,6 +23,7 @@ import { Route as AgencySlugRouteImport } from './routes/agency.$slug'
 import { Route as CollectionIdRouteImport } from './routes/collection.$id'
 import { Route as InboxUserIdRouteImport } from './routes/inbox.$userId'
 import { Route as PropertyIdRouteImport } from './routes/property.$id'
+import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -94,6 +95,11 @@ const PropertyIdRoute = PropertyIdRouteImport.update({
   path: '/property/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
+  id: '/api/public/version',
+  path: '/api/public/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -110,6 +116,7 @@ export interface FileRoutesByFullPath {
   '/collection/$id': typeof CollectionIdRoute
   '/inbox/$userId': typeof InboxUserIdRoute
   '/property/$id': typeof PropertyIdRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -126,6 +133,7 @@ export interface FileRoutesByTo {
   '/collection/$id': typeof CollectionIdRoute
   '/inbox/$userId': typeof InboxUserIdRoute
   '/property/$id': typeof PropertyIdRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -143,6 +151,7 @@ export interface FileRoutesById {
   '/collection/$id': typeof CollectionIdRoute
   '/inbox/$userId': typeof InboxUserIdRoute
   '/property/$id': typeof PropertyIdRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -161,6 +170,7 @@ export interface FileRouteTypes {
     | '/collection/$id'
     | '/inbox/$userId'
     | '/property/$id'
+    | '/api/public/version'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -177,6 +187,7 @@ export interface FileRouteTypes {
     | '/collection/$id'
     | '/inbox/$userId'
     | '/property/$id'
+    | '/api/public/version'
   id:
     | '__root__'
     | '/'
@@ -193,6 +204,7 @@ export interface FileRouteTypes {
     | '/collection/$id'
     | '/inbox/$userId'
     | '/property/$id'
+    | '/api/public/version'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -209,6 +221,7 @@ export interface RootRouteChildren {
   AgencySlugRoute: typeof AgencySlugRoute
   CollectionIdRoute: typeof CollectionIdRoute
   PropertyIdRoute: typeof PropertyIdRoute
+  ApiPublicVersionRoute: typeof ApiPublicVersionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -311,6 +324,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PropertyIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/version': {
+      id: '/api/public/version'
+      path: '/api/public/version'
+      fullPath: '/api/public/version'
+      preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -338,6 +358,7 @@ const rootRouteChildren: RootRouteChildren = {
   AgencySlugRoute: AgencySlugRoute,
   CollectionIdRoute: CollectionIdRoute,
   PropertyIdRoute: PropertyIdRoute,
+  ApiPublicVersionRoute: ApiPublicVersionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
